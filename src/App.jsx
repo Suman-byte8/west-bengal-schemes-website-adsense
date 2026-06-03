@@ -1,0 +1,58 @@
+import { lazy, Suspense, useEffect } from "react";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
+const Home = lazy(() => import("./pages/Home.jsx"));
+const SchemeDetails = lazy(() => import("./pages/SchemeDetails.jsx"));
+const SearchResults = lazy(() => import("./pages/SearchResults.jsx"));
+const Categories = lazy(() => import("./pages/Categories.jsx"));
+const Bookmarks = lazy(() => import("./pages/Bookmarks.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
+
+function PageFallback() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-20 flex items-center justify-center">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-12 h-12 rounded-full border-4 border-orange-500/30 border-t-orange-500 animate-spin" />
+        <div className="text-sm text-slate-500">Loading…</div>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+          <Header />
+          <div className="flex-1">
+            <Suspense fallback={<PageFallback />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/scheme/:slug" element={<SchemeDetails />} />
+                <Route path="/search" element={<SearchResults />} />
+                <Route path="/categories" element={<Categories />} />
+                <Route path="/category/:name" element={<Categories />} />
+                <Route path="/bookmarks" element={<Bookmarks />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </div>
+          <Footer />
+        </div>
+      </HashRouter>
+    </AppProvider>
+  );
+}
