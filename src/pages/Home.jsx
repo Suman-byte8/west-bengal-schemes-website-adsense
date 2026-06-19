@@ -43,8 +43,10 @@ export default function Home() {
   return (
     <main>
       {/* Top billboard */}
-      <div className="max-w-7xl mx-auto px-4 pt-4 flex justify-center">
-        <AdUnit type="rectangle" />
+      <div className="max-w-7xl mx-auto px-4 pt-4 flex flex-col items-center gap-4">
+        <AdUnit type="billboard" showOn="desktop" />
+        <AdUnit type="leaderboardSm" showOn="tablet" />
+        <AdUnit type="mobileBanner" showOn="mobile" />
       </div>
 
       <Hero />
@@ -66,7 +68,10 @@ export default function Home() {
           ))}
         </div>
 
-        <AdUnit type="rectangle" className="mt-10" />
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <AdUnit type="leaderboard" showOn="desktop" />
+          <AdUnit type="rectangle" />
+        </div>
       </section>
 
       <section className="bg-slate-50 py-12 md:py-16 border-y border-slate-200">
@@ -88,8 +93,9 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 flex justify-center py-6">
-        <AdUnit type="rectangle" />
+      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center py-6 gap-4">
+        <AdUnit type="leaderboardSm" showOn="tablet-desktop" />
+        <AdUnit type="rectangle" showOn="mobile" />
       </div>
 
       {/* Govt updates + Popular */}
@@ -120,13 +126,23 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="mt-8 flex flex-col items-center gap-4 sticky top-6 z-10">
+            <AdUnit type="halfPage" showOn="desktop" />
+            <AdUnit type="rectangle" showOn="mobile-tablet" />
+          </div>
         </div>
 
         {/* Popular */}
         <div className="lg:col-span-2">
           <SectionHeader eyebrow="Trending Now" title="Popular Schemes" />
           <div className="grid sm:grid-cols-2 gap-4">
-            {popular.slice(0, 6).map((s) => (
+            {popular.slice(0, 4).map((s) => (
+              <SchemeCard key={s.id} scheme={s} />
+            ))}
+            <div className="sm:col-span-2 md:col-span-1 flex justify-center">
+              <AdUnit type="rectangle" />
+            </div>
+            {popular.slice(4, 5).map((s) => (
               <SchemeCard key={s.id} scheme={s} />
             ))}
           </div>
@@ -145,13 +161,19 @@ export default function Home() {
             }
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {directory.slice(0, 6).map((s) => (
+            {directory.slice(0, 3).map((s) => (
               <SchemeCard key={s.id} scheme={s} />
             ))}
             <div className="sm:col-span-2 lg:col-span-1 xl:col-span-1 flex items-center justify-center">
               <AdUnit type="rectangle" />
             </div>
-            {directory.slice(6, 11).map((s) => (
+            {directory.slice(3, 7).map((s) => (
+              <SchemeCard key={s.id} scheme={s} />
+            ))}
+            <div className="sm:col-span-2 lg:col-span-1 xl:col-span-1 flex items-center justify-center">
+              <AdUnit type="rectangle" />
+            </div>
+            {directory.slice(7, 10).map((s) => (
               <SchemeCard key={s.id} scheme={s} />
             ))}
           </div>
@@ -169,8 +191,10 @@ export default function Home() {
         <Newsletter />
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 flex justify-center pb-8">
-        <AdUnit type="rectangle" />
+      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center gap-4 pb-8">
+        <AdUnit type="leaderboard" showOn="desktop" />
+        <AdUnit type="leaderboardSm" showOn="tablet" />
+        <AdUnit type="mobileBanner" showOn="mobile" />
       </div>
     </main>
   );

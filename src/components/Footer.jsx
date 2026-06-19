@@ -50,9 +50,9 @@ export default function Footer() {
         <div>
           <h4 className="font-display font-bold text-white text-sm mb-4 uppercase tracking-wider">Contact</h4>
           <ul className="space-y-2 text-sm text-slate-400">
-            <li>📍 Nabanna, Howrah - 711102, West Bengal</li>
-            <li>☎ Helpline: <span className="text-white font-semibold">1800-345-2244</span></li>
-            <li>📧 portal@wbschemes.gov.in</li>
+            <li>📍 Social Buzz Media, 732101 - Malda, West Bengal</li>
+            {/* <li>☎ Helpline: <span className="text-white font-semibold">1800-345-2244</span></li> */}
+            <li>📧 hellosocialbuzzmedia@gmail.com</li>
             <li>🕘 Working Hours: Mon-Fri 10:00 AM - 5:30 PM</li>
           </ul>
         </div>

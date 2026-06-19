@@ -35,17 +35,27 @@ const AD_SPECS = {
   halfPage:      { w: 300, h: 600, label: "Half Page Ad (300x600)" },
 };
 
-export default function AdUnit({ type = "rectangle", className = "" }) {
-  const { isMobile, isDesktop } = useScreenSize();
+export default function AdUnit({ type = "rectangle", className = "", showOn = "all" }) {
+  const { isMobile, isTablet, isDesktop } = useScreenSize();
   const spec = AD_SPECS[type];
   if (!spec) return null;
 
-  // Responsive visibility rules
-  const desktopOnly = ["billboard", "leaderboard", "leaderboardSm", "halfPage"];
-  const mobileOnly = ["mobileBanner"];
+  if (showOn === "desktop" && !isDesktop) return null;
+  if (showOn === "tablet" && !isTablet) return null;
+  if (showOn === "mobile" && !isMobile) return null;
+  if (showOn === "tablet-desktop" && isMobile) return null;
+  if (showOn === "mobile-tablet" && isDesktop) return null;
 
-  if (desktopOnly.includes(type) && !isDesktop) return null;
-  if (mobileOnly.includes(type) && !isMobile) return null;
+  if (showOn === "all") {
+    // Responsive visibility rules defaults
+    const desktopOnly = ["billboard", "leaderboard", "halfPage"];
+    const mobileOnly = ["mobileBanner"];
+    const notMobile = ["leaderboardSm"];
+
+    if (desktopOnly.includes(type) && !isDesktop) return null;
+    if (mobileOnly.includes(type) && !isMobile) return null;
+    if (notMobile.includes(type) && isMobile) return null;
+  }
 
   return (
     <div

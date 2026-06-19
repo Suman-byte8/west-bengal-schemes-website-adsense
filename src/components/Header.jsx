@@ -28,8 +28,8 @@ export default function Header() {
       <div className="hidden md:block bg-slate-900 dark:bg-black text-slate-300 text-xs">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-8">
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> portal@wbschemes.gov.in</span>
-            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" /> Helpline: 1800-345-2244</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> hellosocialbuzzmedia@gmail.com</span>
+            {/* <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" /> Helpline: 1800-345-2244</span> */}
           </div>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-orange-400">Skip to Content</a>
