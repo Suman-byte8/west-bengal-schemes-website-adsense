@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { SearchX } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SEO from "../components/SEO";
 import SearchBar from "../components/SearchBar";
 import FilterPanel from "../components/FilterPanel";
 import SchemeCard from "../components/SchemeCard";
@@ -78,6 +79,7 @@ export default function SearchResults() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <SEO title={q ? `Search results for "${q}"` : "Search Schemes"} canonical="/search" />
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Search Results" }]} />
       <div className="mt-4">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">

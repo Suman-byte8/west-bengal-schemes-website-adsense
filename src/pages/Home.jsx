@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
+import SEO from "../components/SEO";
 import Hero from "../components/Hero";
 import FeaturedSchemeCard from "../components/FeaturedSchemeCard";
 import SchemeCard from "../components/SchemeCard";
@@ -40,8 +41,21 @@ export default function Home() {
     [schemes]
   );
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Scheme Bangla",
+    url: "https://schemebangla.com",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://schemebangla.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <main>
+      <SEO canonical="/" schema={websiteSchema} />
       {/* Top billboard */}
       <div className="max-w-7xl mx-auto px-4 pt-4 flex flex-col items-center gap-4">
         <AdUnit type="billboard" showOn="desktop" />

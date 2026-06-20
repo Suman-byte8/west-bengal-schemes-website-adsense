@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { LayoutGrid, SearchX } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SEO from "../components/SEO";
 import CategoryCard from "../components/CategoryCard";
 import SchemeCard from "../components/SchemeCard";
 import AdUnit from "../components/AdUnit";
@@ -21,6 +22,7 @@ export default function Categories() {
   if (!decoded) {
     return (
       <main className="max-w-7xl mx-auto px-4 py-8">
+        <SEO title="Categories" canonical="/categories" />
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Categories" }]} />
         <h1 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
           All Scheme Categories
@@ -37,6 +39,7 @@ export default function Categories() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <SEO title={`${decoded} Schemes`} canonical={`/category/${encodeURIComponent(decoded)}`} />
       <Breadcrumbs items={[
         { label: "Home", to: "/" },
         { label: "Categories", to: "/categories" },

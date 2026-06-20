@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { AppProvider } from "./context/AppContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -32,9 +33,10 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <HashRouter>
-        <ScrollToTop />
+    <HelmetProvider>
+      <AppProvider>
+        <BrowserRouter>
+          <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
           <Header />
           <div className="flex-1">
@@ -52,7 +54,8 @@ export default function App() {
           </div>
           <Footer />
         </div>
-      </HashRouter>
-    </AppProvider>
+        </BrowserRouter>
+      </AppProvider>
+    </HelmetProvider>
   );
 }

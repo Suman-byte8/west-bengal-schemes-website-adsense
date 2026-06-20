@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { FileText, Gift, CheckCircle, ClipboardList, Calendar, Edit, FileCheck } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import CategoryBadge from "../components/CategoryBadge";
 import DeadlineAlert from "../components/DeadlineAlert";
@@ -64,9 +65,61 @@ export default function SchemeDetails() {
     areaServed: { "@type": "State", name: "West Bengal" },
   };
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: scheme.name,
+    description: scheme.shortDescription,
+    articleSection: scheme.category,
+    dateModified: scheme.lastUpdated,
+    author: {
+      "@type": "GovernmentOrganization",
+      name: scheme.department,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Scheme Bangla",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://schemebangla.com/logo.png"
+      }
+    }
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://schemebangla.com/"
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: scheme.category,
+        item: `https://schemebangla.com/category/${encodeURIComponent(scheme.category)}`
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: scheme.name,
+        item: `https://schemebangla.com/scheme/${scheme.slug}`
+      }
+    ]
+  };
+
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }} />
+      <SEO 
+        title={scheme.name} 
+        description={scheme.shortDescription} 
+        canonical={`/scheme/${scheme.slug}`} 
+        type="article"
+        schema={[ldJson, articleSchema, breadcrumbSchema]} 
+      />
 
       {/* Hero */}
       <div className="bg-white border-b border-slate-200">

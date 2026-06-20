@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SEO from "../components/SEO";
 import SchemeCard from "../components/SchemeCard";
 
 export default function Bookmarks() {
@@ -9,6 +10,7 @@ export default function Bookmarks() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <SEO title="My Bookmarks" canonical="/bookmarks" />
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "My Bookmarks" }]} />
 
       <div className="mt-4 flex items-end justify-between flex-wrap gap-3">

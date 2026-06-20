@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
 
 export default function NotFound() {
   return (
     <main className="max-w-3xl mx-auto px-4 py-20 text-center">
+      <SEO title="Page Not Found" />
       <div className="text-7xl mb-4">🏛️</div>
       <h1 className="font-display text-4xl font-extrabold text-slate-900 dark:text-white">
         404 · Page not found

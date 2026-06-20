@@ -65,7 +65,7 @@ export default function Footer() {
             <a href="#" className="hover:text-orange-400">Privacy Policy</a>
             <a href="#" className="hover:text-orange-400">Terms of Use</a>
             <a href="#" className="hover:text-orange-400">Disclaimer</a>
-            <a href="#" className="hover:text-orange-400">Sitemap</a>
+            <a href="/sitemap.xml" className="hover:text-orange-400">Sitemap</a>
           </div>
         </div>
       </div>
