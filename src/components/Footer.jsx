@@ -62,9 +62,9 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div>© 2026 WB Schemes Portal. Content sourced from public Government of West Bengal records.</div>
           <div className="flex gap-4">
-            <a href="#" className="hover:text-orange-400">Privacy Policy</a>
-            <a href="#" className="hover:text-orange-400">Terms of Use</a>
-            <a href="#" className="hover:text-orange-400">Disclaimer</a>
+            <Link to="/privacy-policy" className="hover:text-orange-400">Privacy Policy</Link>
+            <Link to="/terms-of-use" className="hover:text-orange-400">Terms of Use</Link>
+            <Link to="/disclaimer" className="hover:text-orange-400">Disclaimer</Link>
             <a href="/sitemap.xml" className="hover:text-orange-400">Sitemap</a>
           </div>
         </div>

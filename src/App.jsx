@@ -10,6 +10,9 @@ const SchemeDetails = lazy(() => import("./pages/SchemeDetails.jsx"));
 const SearchResults = lazy(() => import("./pages/SearchResults.jsx"));
 const Categories = lazy(() => import("./pages/Categories.jsx"));
 const Bookmarks = lazy(() => import("./pages/Bookmarks.jsx"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.jsx"));
+const TermsOfUse = lazy(() => import("./pages/TermsOfUse.jsx"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function ScrollToTop() {
@@ -48,6 +51,9 @@ export default function App() {
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/category/:name" element={<Categories />} />
                 <Route path="/bookmarks" element={<Bookmarks />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms-of-use" element={<TermsOfUse />} />
+                <Route path="/disclaimer" element={<Disclaimer />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
