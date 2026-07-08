@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useScreenSize } from "../hooks/useScreenSize";
 import { cn } from "../utils/cn";
 
@@ -11,33 +12,29 @@ import { cn } from "../utils/cn";
  *   rectangle      -> 300x250  (desktop + mobile)
  *   mobileBanner   -> 300x50   (mobile only)
  *   halfPage       -> 300x600  (desktop only)
- *
- * Usage:
- *   <AdUnit type="billboard" />
- *
- * To enable real AdSense, replace the placeholder markup inside this
- * component with the Google AdSense <ins> snippet, e.g.:
- *
- *   // <ins className="adsbygoogle"
- *   //   style={{ display: "block" }}
- *   //   data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
- *   //   data-ad-slot="XXXXXXXXXX"
- *   //   data-ad-format="auto"
- *   //   data-full-width-responsive="true" />
- *   // {useEffect(() => { (window.adsbygoogle = window.adsbygoogle || []).push({}); }, [])}
  */
 const AD_SPECS = {
-  billboard:     { w: 970, h: 250, label: "Billboard Ad (970x250)" },
-  leaderboard:   { w: 970, h: 90,  label: "Leaderboard Ad (970x90)" },
-  leaderboardSm: { w: 728, h: 90,  label: "Leaderboard Ad (728x90)" },
-  rectangle:     { w: 300, h: 250, label: "Medium Rectangle (300x250)" },
-  mobileBanner:  { w: 300, h: 50,  label: "Mobile Banner (300x50)" },
-  halfPage:      { w: 300, h: 600, label: "Half Page Ad (300x600)" },
+  billboard:     { w: 970, h: 250, label: "Billboard Ad (970x250)", slot: "9122344950" },
+  leaderboard:   { w: 970, h: 90,  label: "Leaderboard Ad (970x90)", slot: "9810830425" },
+  leaderboardSm: { w: 728, h: 90,  label: "Leaderboard Ad (728x90)", slot: "3985834277" },
+  rectangle:     { w: 300, h: 250, label: "Medium Rectangle (300x250)", slot: "6454039348" },
+  mobileBanner:  { w: 300, h: 50,  label: "Mobile Banner (300x50)", slot: "5873631013" },
+  halfPage:      { w: 300, h: 600, label: "Half Page Ad (300x600)", slot: "8441908435" },
 };
 
 export default function AdUnit({ type = "rectangle", className = "", showOn = "all" }) {
   const { isMobile, isTablet, isDesktop } = useScreenSize();
   const spec = AD_SPECS[type];
+
+  useEffect(() => {
+    if (!spec) return;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (err) {
+      console.error("AdSense error", err);
+    }
+  }, [spec]);
+
   if (!spec) return null;
 
   if (showOn === "desktop" && !isDesktop) return null;
@@ -66,31 +63,15 @@ export default function AdUnit({ type = "rectangle", className = "", showOn = "a
       aria-label="advertisement"
     >
       <div
-        className={cn(
-          "relative overflow-hidden rounded-md border border-dashed",
-          "border-slate-300 dark:border-slate-700",
-          "bg-gradient-to-br from-slate-50 to-slate-100",
-          "dark:from-slate-800/40 dark:to-slate-900/40"
-        )}
+        className="relative overflow-hidden"
         style={{ width: spec.w, maxWidth: "100%", height: spec.h }}
       >
-        {/*
-          === Replace this block with Google AdSense Code ===
-          <ins className="adsbygoogle"
-               style={{ display: "block" }}
-               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-               data-ad-slot="XXXXXXXXXX"
-               data-ad-format="auto"
-               data-full-width-responsive="true" />
-        */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-          <span className="text-[10px] tracking-[0.2em] uppercase text-slate-400 dark:text-slate-500">
-            Advertisement
-          </span>
-          <span className="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
-            {spec.label}
-          </span>
-        </div>
+        <ins
+          className="adsbygoogle"
+          style={{ display: "inline-block", width: spec.w, height: spec.h }}
+          data-ad-client="ca-pub-9104246397494831"
+          data-ad-slot={spec.slot}
+        />
       </div>
     </div>
   );
