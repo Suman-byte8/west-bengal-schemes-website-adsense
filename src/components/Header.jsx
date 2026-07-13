@@ -8,6 +8,7 @@ const NAV = [
   { to: "/", label: "Home" },
   { to: "/categories", label: "Categories" },
   { to: "/search", label: "All Schemes" },
+  { to: "/about", label: "About" },
   { to: "/bookmarks", label: "My Bookmarks" },
 ];
 
@@ -29,14 +30,12 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-8">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> hellosocialbuzzmedia@gmail.com</span>
-            {/* <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" /> Helpline: 1800-345-2244</span> */}
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-orange-400">Skip to Content</a>
-            <a href="#" className="hover:text-orange-400">A-</a>
-            <a href="#" className="hover:text-orange-400">A</a>
-            <a href="#" className="hover:text-orange-400">A+</a>
-            <a href="#" className="hover:text-orange-400">বাংলা</a>
+            <a href="#main-content" className="hover:text-orange-400">Skip to Content</a>
+            <Link to="/about" className="hover:text-orange-400">About</Link>
+            <Link to="/contact" className="hover:text-orange-400">Contact</Link>
+            <Link to="/editorial-policy" className="hover:text-orange-400">Editorial Policy</Link>
           </div>
         </div>
       </div>

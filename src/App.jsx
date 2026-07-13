@@ -13,6 +13,10 @@ const Bookmarks = lazy(() => import("./pages/Bookmarks.jsx"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.jsx"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse.jsx"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer.jsx"));
+const About = lazy(() => import("./pages/About.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const EditorialPolicy = lazy(() => import("./pages/EditorialPolicy.jsx"));
+const AdvertisingDisclosure = lazy(() => import("./pages/AdvertisingDisclosure.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function ScrollToTop() {
@@ -42,7 +46,7 @@ export default function App() {
           <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
           <Header />
-          <div className="flex-1">
+          <div id="main-content" className="flex-1">
             <Suspense fallback={<PageFallback />}>
               <Routes>
                 <Route path="/" element={<Home />} />
@@ -51,9 +55,13 @@ export default function App() {
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/category/:name" element={<Categories />} />
                 <Route path="/bookmarks" element={<Bookmarks />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-use" element={<TermsOfUse />} />
                 <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="/editorial-policy" element={<EditorialPolicy />} />
+                <Route path="/advertising-disclosure" element={<AdvertisingDisclosure />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

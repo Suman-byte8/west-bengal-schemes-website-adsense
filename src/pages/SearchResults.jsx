@@ -79,7 +79,7 @@ export default function SearchResults() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
-      <SEO title={q ? `Search results for "${q}"` : "Search Schemes"} canonical="/search" />
+      <SEO title={q ? `Search results for "${q}"` : "Search Schemes"} canonical="/search" noindex />
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Search Results" }]} />
       <div className="mt-4">
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">

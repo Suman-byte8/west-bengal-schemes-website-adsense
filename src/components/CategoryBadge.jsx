@@ -8,7 +8,7 @@ export default function CategoryBadge({ category, className = "" }) {
     <span
       className={
         "inline-flex items-center gap-1 rounded-full text-[11px] font-semibold px-2.5 py-1 " +
-        `bg-gradient-to-r ${color} text-white shadow-sm ${className}`
+        `bg-linear-to-r ${color} text-white shadow-sm ${className}`
       }
     >
       <span className="text-sm leading-none">{icon}</span>

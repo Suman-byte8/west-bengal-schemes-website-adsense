@@ -9,9 +9,14 @@ function generateSitemap() {
 
   // Static routes
   urls.push({ loc: "/", priority: 1.0 });
-  urls.push({ loc: "/search", priority: 0.8 });
+  urls.push({ loc: "/about", priority: 0.7 });
+  urls.push({ loc: "/contact", priority: 0.7 });
+  urls.push({ loc: "/privacy-policy", priority: 0.6 });
+  urls.push({ loc: "/terms-of-use", priority: 0.6 });
+  urls.push({ loc: "/disclaimer", priority: 0.6 });
+  urls.push({ loc: "/editorial-policy", priority: 0.6 });
+  urls.push({ loc: "/advertising-disclosure", priority: 0.6 });
   urls.push({ loc: "/categories", priority: 0.8 });
-  urls.push({ loc: "/bookmarks", priority: 0.5 });
 
   // Category routes
   categories.forEach((c) => {

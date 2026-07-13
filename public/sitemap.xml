@@ -6,19 +6,44 @@
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://schemebangla.com/search</loc>
+    <loc>https://schemebangla.com/about</loc>
     
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/contact</loc>
+    
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/privacy-policy</loc>
+    
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/terms-of-use</loc>
+    
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/disclaimer</loc>
+    
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/editorial-policy</loc>
+    
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://schemebangla.com/advertising-disclosure</loc>
+    
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://schemebangla.com/categories</loc>
     
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://schemebangla.com/bookmarks</loc>
-    
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://schemebangla.com/category/Agriculture</loc>

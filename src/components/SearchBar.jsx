@@ -44,7 +44,7 @@ export default function SearchBar({ size = "lg", placeholder = "Search by scheme
         type="submit"
         className={`absolute right-2 top-1/2 -translate-y-1/2 ${btnSize}
                    rounded-full font-semibold text-white shadow
-                   bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600
+                   bg-linear-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600
                    transition`}
       >
         Search

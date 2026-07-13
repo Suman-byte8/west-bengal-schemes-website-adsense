@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import { Building2, ShieldCheck } from "lucide-react";
 import { useApp } from "../context/AppContext";
@@ -44,13 +45,13 @@ export default function Hero() {
             <div className="mt-4 flex flex-wrap gap-2 justify-center lg:justify-start">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 pt-1">Popular:</span>
               {popularTags.map((t) => (
-                <a
+                <Link
                   key={t}
-                  href={`#/search?q=${encodeURIComponent(t)}`}
+                  to={`/search?q=${encodeURIComponent(t)}`}
                   className="text-xs rounded-full px-3 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-orange-400 hover:text-orange-600 transition"
                 >
                   {t}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

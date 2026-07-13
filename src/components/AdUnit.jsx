@@ -27,7 +27,14 @@ export default function AdUnit({ type = "rectangle", className = "", showOn = "a
   const spec = AD_SPECS[type];
 
   useEffect(() => {
-    if (!spec) return;
+    if (!spec || typeof window === "undefined") return;
+
+    const path = window.location.pathname;
+    const allowedPages = ["/", "/categories", "/search"];
+    const isAllowed = allowedPages.includes(path) || path.startsWith("/scheme/") || path.startsWith("/category/");
+
+    if (!isAllowed) return;
+
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch (err) {

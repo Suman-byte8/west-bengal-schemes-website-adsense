@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /bookmarks
+Disallow: /search
 
 Sitemap: https://schemebangla.com/sitemap.xml

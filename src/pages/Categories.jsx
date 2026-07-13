@@ -25,10 +25,10 @@ export default function Categories() {
         <SEO title="Categories" canonical="/categories" />
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Categories" }]} />
         <h1 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-          All Scheme Categories
+          Browse West Bengal Scheme Categories
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Explore West Bengal Govt. schemes by sector.
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-3 max-w-3xl leading-relaxed">
+          Use these categories to find welfare schemes by theme such as agriculture, health, housing, education, women empowerment, employment, scholarships, and rural development. Each category groups related schemes so visitors can understand what support is available in a specific sector.
         </p>
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {categories.map((c) => <CategoryCard key={c.key} category={c} />)}
@@ -54,8 +54,8 @@ export default function Categories() {
             </div>
             <div>
               <h1 className="font-display text-2xl sm:text-4xl font-extrabold">{decoded}</h1>
-              <p className="text-slate-600 text-sm sm:text-base mt-1">
-                {items.length} {items.length === 1 ? "scheme" : "schemes"} in this category
+              <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                This section brings together {items.length} {items.length === 1 ? "scheme" : "schemes"} related to {decoded.toLowerCase()} so readers can compare options, understand common eligibility themes, and find the official portal for the most relevant program.
               </p>
             </div>
           </div>

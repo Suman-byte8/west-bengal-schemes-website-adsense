@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 via-white to-green-600 flex items-center justify-center">
+            <div className="relative w-10 h-10 rounded-full bg-linear-to-br from-orange-500 via-white to-green-600 flex items-center justify-center">
               <div className="absolute inset-1 rounded-full bg-slate-900 flex items-center justify-center text-orange-300 font-extrabold text-sm">WB</div>
             </div>
             <div>
@@ -51,6 +51,8 @@ export default function Footer() {
             <li><Link to="/categories" className="hover:text-orange-400">Categories</Link></li>
             <li><Link to="/search" className="hover:text-orange-400">All Schemes</Link></li>
             <li><Link to="/bookmarks" className="hover:text-orange-400">My Bookmarks</Link></li>
+            <li><Link to="/about" className="hover:text-orange-400">About Us</Link></li>
+            <li><Link to="/contact" className="hover:text-orange-400">Contact Us</Link></li>
             <li><a href="#faq" className="hover:text-orange-400">FAQ</a></li>
           </ul>
         </div>
@@ -106,6 +108,8 @@ export default function Footer() {
             <Link to="/privacy-policy" className="hover:text-orange-400">Privacy Policy</Link>
             <Link to="/terms-of-use" className="hover:text-orange-400">Terms of Use</Link>
             <Link to="/disclaimer" className="hover:text-orange-400">Disclaimer</Link>
+            <Link to="/editorial-policy" className="hover:text-orange-400">Editorial Policy</Link>
+            <Link to="/advertising-disclosure" className="hover:text-orange-400">Ads</Link>
             <a href="/sitemap.xml" className="hover:text-orange-400">Sitemap</a>
           </div>
         </div>

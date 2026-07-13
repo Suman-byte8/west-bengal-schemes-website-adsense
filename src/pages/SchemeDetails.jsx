@@ -178,7 +178,14 @@ export default function SchemeDetails() {
         <div className="space-y-6 min-w-0">
           <InfoBlock title="About the Scheme" icon={<FileText className="w-5 h-5 text-orange-500" />}>
             <p className="text-slate-700 leading-relaxed">{scheme.description}</p>
+            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              This summary is intended to help readers understand the scheme’s purpose and the type of support it offers. Final eligibility, deadlines, and application steps should always be checked on the official government portal before applying.
+            </p>
           </InfoBlock>
+
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <strong>Important:</strong> Government welfare schemes may change without notice. Confirm the latest details, documents, and portals before submitting any application.
+          </div>
 
           <AdUnit type="rectangle" />
 
@@ -289,7 +296,9 @@ export default function SchemeDetails() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 flex justify-center pb-8">
-        <AdUnit type="rectangle" />
+        <div className="w-full max-w-[300px]">
+          <AdUnit type="rectangle" />
+        </div>
       </div>
     </main>
   );

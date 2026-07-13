@@ -10,7 +10,7 @@ export default function Bookmarks() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
-      <SEO title="My Bookmarks" canonical="/bookmarks" />
+      <SEO title="My Bookmarks" canonical="/bookmarks" noindex />
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "My Bookmarks" }]} />
 
       <div className="mt-4 flex items-end justify-between flex-wrap gap-3">
@@ -36,7 +36,7 @@ export default function Bookmarks() {
           </p>
           <Link
             to="/"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2.5 text-sm font-semibold shadow hover:from-orange-600"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-red-500 text-white px-5 py-2.5 text-sm font-semibold shadow hover:from-orange-600"
           >
             Explore schemes →
           </Link>

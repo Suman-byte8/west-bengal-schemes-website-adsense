@@ -65,6 +65,23 @@ export default function Home() {
 
       <Hero />
 
+      <section className="max-w-7xl mx-auto px-4 py-10 md:py-14">
+        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-600">Why this portal exists</p>
+            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              A practical guide to public welfare schemes in West Bengal
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Scheme Bangla helps residents discover welfare and development opportunities offered by the Government of West Bengal and central departments. Instead of scattering information across multiple portals, this directory brings core details together in a more searchable and structured format.
+            </p>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every scheme page highlights the purpose, likely beneficiaries, documents, and official application routes so visitors can make a more informed decision before applying.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Schemes */}
       <section className="max-w-7xl mx-auto px-4 py-12 md:py-16">
         <SectionHeader
