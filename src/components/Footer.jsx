@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import schemeBanglaLogo from "../assets/scheme_bangla_logo.png";
 
 export default function Footer() {
   return (
@@ -7,13 +8,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-full bg-linear-to-br from-orange-500 via-white to-green-600 flex items-center justify-center">
-              <div className="absolute inset-1 rounded-full bg-slate-900 flex items-center justify-center text-orange-300 font-extrabold text-sm">WB</div>
-            </div>
-            <div>
-              <div className="font-display font-bold text-white">WB Schemes Portal</div>
-              <div className="text-xs text-slate-400">Govt. of West Bengal · 2026</div>
-            </div>
+            <img
+              src={schemeBanglaLogo}
+              alt="WB Schemes Portal"
+              className="w-28 sm:w-36 h-auto object-contain"
+            />
           </div>
           <p className="mt-4 text-sm text-slate-400 leading-relaxed">
             An informational aggregator portal for all West Bengal Government welfare schemes. Always verify on official department websites before applying.
