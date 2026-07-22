@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Mail, Phone, BellRing, Menu, X } from "lucide-react";
 
 import { useApp } from "../context/AppContext";
+import schemeBanglaLogo from "../assets/scheme_bangla_logo.png";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -42,20 +43,13 @@ export default function Header() {
 
       {/* Main bar */}
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="flex items-center gap-3">
-          <div className="relative w-11 h-11 rounded-full bg-slate-200 flex items-center justify-center shadow-sm">
-            <div className="absolute inset-1 rounded-full bg-white flex items-center justify-center">
-              <span className="text-slate-800 font-extrabold text-lg">WB</span>
-            </div>
-          </div>
-          <div className="leading-tight">
-            <div className="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
-              WB Schemes Portal
-            </div>
-            <div className="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Govt. of West Bengal · 2026
-            </div>
-          </div>
+        <Link to="/" className="flex items-center">
+          <img
+            src={schemeBanglaLogo}
+            alt="WB Schemes Portal"
+            className="w-32 sm:w-40 h-auto object-contain"
+          />
+          <span className="sr-only">WB Schemes Portal</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
