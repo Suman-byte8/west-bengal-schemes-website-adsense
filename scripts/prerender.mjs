@@ -4,6 +4,11 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { indexable, unlisted } from "../src/routes.js";
 import { schemes, statusList } from "../src/data/schemes.js";
+import { rules } from "../src/data/eligibility.js";
+
+const slugs = schemes.map((s) => s.slug);
+const unruled = [...slugs.filter((s) => !rules[s]), ...Object.keys(rules).filter((r) => !slugs.includes(r))];
+if (unruled.length) throw new Error(`Fix src/data/eligibility.js. Scheme and rule do not match: ${unruled.join(", ")}`);
 
 const SSR = "node_modules/.cache/ssr";
 const { render } = await import(pathToFileURL(path.resolve(SSR, "entry-server.js")).href);

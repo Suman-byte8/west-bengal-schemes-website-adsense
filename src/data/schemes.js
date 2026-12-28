@@ -593,11 +593,11 @@ export const schemes = [
     shortDescription: "Join between 18 and 40, contribute monthly, and receive a guaranteed pension of ₹1,000 to ₹5,000 from age 60.",
     about: ["You choose the pension you want and your bank works out the monthly contribution. Starting younger makes the contribution much smaller. After your death the same pension goes to your spouse, and the savings go to the nominee after both."],
     benefits: ["Guaranteed pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 a month", "Same pension continues to the spouse", "Accumulated amount returned to the nominee"],
-    eligibility: ["Aged 18 to 40 when joining", "Savings account at a bank or post office", "Able to contribute until 60"],
+    eligibility: ["Aged 18 to 40 when joining", "Savings account at a bank or post office", "Able to contribute until 60", "Income-tax payers cannot join. This rule began on 1 October 2022, and people who joined earlier can stay"],
     documents: ["Bank or post office account", "Aadhaar and mobile number", "Nominee details"],
     steps: ["Collect the form from the branch where you hold your account.", "Choose a pension amount and nominee.", "Authorise auto-debit and keep the acknowledgement."],
     applicationMode: "Both", applicationLink: "https://www.npscra.proteantech.in/scheme-details.php", officialWebsite: "https://www.npscra.proteantech.in/scheme-details.php",
-    status: "Active", basis: "official", sources: [state("atal-pension-yojana")], tags: ["pension", "APY"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official", sources: [state("atal-pension-yojana"), { label: "PFRDA: Atal Pension Yojana", url: "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy" }], tags: ["pension", "APY"], lastUpdated: REVIEWED,
   },
   {
     id: 65, slug: "pm-shram-yogi-mandhan", name: "PM Shram Yogi Maandhan", bn: "শ্রম যোগী মানধন",

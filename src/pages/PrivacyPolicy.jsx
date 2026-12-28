@@ -69,6 +69,8 @@ export default function PrivacyPolicy() {
                 </p>
               </div>
             </div>
+            <h3>2.3 The eligibility form</h3>
+            <p>The form on our home page works inside your browser. The answers you give, such as age, income or community, are not saved, sent to us or shared with advertisers. They are gone when you close or reload the page.</p>
           </section>
 
           <section>

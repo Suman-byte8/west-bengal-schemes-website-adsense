@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import SearchBar from "../components/SearchBar";
-import SchemeRow from "../components/SchemeRow";
+import EligibilityForm from "../components/EligibilityForm";
 import AdUnit from "../components/AdUnit";
-import { audiences, categories, faqs, schemes, siteReviewedAt, updates } from "../data/schemes";
+import { categories, faqs, schemes, siteReviewedAt, updates } from "../data/schemes";
 import { guides } from "../data/guides";
 import { formatDate } from "../utils/date";
 import { SITE } from "../utils/head";
@@ -15,10 +14,6 @@ const siteSchema = [
 ];
 
 export default function Home() {
-  const [who, setWho] = useState("women");
-  const matches = schemes.filter((s) => s.audience.includes(who));
-  const shown = [...matches].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 6);
-
   return (
     <>
       <SEO canonical="/" schema={siteSchema} />
@@ -31,6 +26,7 @@ export default function Home() {
               What each scheme pays, who qualifies and where to apply. {schemes.length} schemes, compared with their sources on {formatDate(siteReviewedAt)}.
             </p>
             <div className="mt-6 max-w-xl"><SearchBar /></div>
+            <p className="mt-4"><a href="#check" className="font-semibold text-sun underline underline-offset-4">Or check which schemes you can apply for</a></p>
             <p className="mt-4 text-base text-white/85">We are a private information site, not a government office.</p>
           </div>
 
@@ -56,21 +52,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap py-12">
-        <h2 className="text-3xl">Which schemes fit you?</h2>
-        <div role="group" aria-label="Choose what describes you" className="mt-5 flex flex-wrap gap-2">
-          {audiences.map((a) => (
-            <button
-              key={a.key} type="button" aria-pressed={who === a.key} onClick={() => setWho(a.key)}
-              className={`min-h-11 rounded-md px-4 font-semibold ${who === a.key ? "bg-brand text-white" : "bg-tint text-brand-deep hover:bg-[#d6e6f6]"}`}
-            >{a.label}</button>
-          ))}
-        </div>
-        <ul className="mt-6 border-t-2 border-ink" aria-live="polite">{shown.map((s) => <SchemeRow key={s.id} scheme={s} />)}</ul>
-        <p className="mt-5"><Link className="link font-semibold" to={`/search?for=${who}`}>See all {matches.length} for this group</Link></p>
-      </section>
-
-      <div className="wrap"><AdUnit /></div>
+      <EligibilityForm />
 
       <section className="wrap grid gap-12 py-8 lg:grid-cols-2">
         <div>
@@ -97,6 +79,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <div className="wrap"><AdUnit /></div>
 
       <section className="mt-8 bg-tint">
         <div className="wrap py-12">
