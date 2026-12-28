@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-28",
+  "sources": [
+    {
+      "id": "wbgov",
+      "label": "wb.gov.in scheme list and scheme pages",
+      "url": "https://wb.gov.in/government-schemes.aspx",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "bharsha",
+      "label": "BHARSHA",
+      "url": "https://bharsha.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "krishak",
+      "label": "State farmer scheme (Krishak Bandhu portal)",
+      "url": "https://krishakbandhu.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "socialregistry",
+      "label": "Annapurna and Social Registry",
+      "url": "https://socialregistry.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "kanyashree",
+      "label": "Kanyaratna (Kanyashree portal)",
+      "url": "https://kanyashree.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "rupashree",
+      "label": "Rupashree",
+      "url": "https://rupashree.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "yubasathi",
+      "label": "Yuba Sathi",
+      "url": "https://yubasathi.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "svmcm",
+      "label": "Swami Vivekananda scholarship",
+      "url": "https://svmcm.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "oasis",
+      "label": "OASIS scholarships",
+      "url": "https://oasis.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "wbscc",
+      "label": "Student Credit Card",
+      "url": "https://wbscc.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "swasthyasathi",
+      "label": "Swasthya Sathi",
+      "url": "https://swasthyasathi.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "food",
+      "label": "Food and Supplies Department",
+      "url": "https://food.wb.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    },
+    {
+      "id": "bmssy",
+      "label": "Labour welfare (BMSSY)",
+      "url": "https://bmssy.wblabour.gov.in/",
+      "lastRead": "2026-12-28",
+      "lastChanged": null
+    }
+  ]
+}

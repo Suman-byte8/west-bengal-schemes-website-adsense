@@ -1,232 +1,110 @@
-import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useApp } from "../context/AppContext";
 import SEO from "../components/SEO";
-import Hero from "../components/Hero";
-import FeaturedSchemeCard from "../components/FeaturedSchemeCard";
-import SchemeCard from "../components/SchemeCard";
-import CategoryCard from "../components/CategoryCard";
+import SearchBar from "../components/SearchBar";
+import EligibilityForm from "../components/EligibilityForm";
 import AdUnit from "../components/AdUnit";
-import FAQAccordion from "../components/FAQAccordion";
-import Newsletter from "../components/Newsletter";
-import { governmentUpdates, faqs } from "../data/schemes";
+import { categories, faqs, schemes, siteReviewedAt, updates } from "../data/schemes";
+import { guides } from "../data/guides";
+import { formatDate } from "../utils/date";
+import { SITE } from "../utils/head";
 
-function SectionHeader({ eyebrow, title, action }) {
-  return (
-    <div className="flex items-end justify-between flex-wrap gap-3 mb-6">
-      <div>
-        {eyebrow && (
-          <div className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400 mb-1.5">
-            {eyebrow}
-          </div>
-        )}
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-          {title}
-        </h2>
-      </div>
-      {action}
-    </div>
-  );
-}
+const siteSchema = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Scheme Bangla", url: SITE },
+  { "@context": "https://schema.org", "@type": "Organization", name: "Scheme Bangla", url: SITE, parentOrganization: { "@type": "Organization", name: "Social Buzz Media" } },
+];
 
 export default function Home() {
-  const { schemes, categories } = useApp();
-  const featured = useMemo(() => schemes.filter((s) => s.featured).slice(0, 6), [schemes]);
-  const popular = useMemo(
-    () => [...schemes].sort((a, b) => b.id - a.id).slice(0, 8),
-    [schemes]
-  );
-  const directory = useMemo(
-    () => [...schemes].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12),
-    [schemes]
-  );
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Scheme Bangla",
-    url: "https://schemebangla.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://schemebangla.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
-  };
-
   return (
-    <main>
-      <SEO canonical="/" schema={websiteSchema} />
-      {/* Top billboard */}
-      <div className="max-w-7xl mx-auto px-4 pt-4 flex flex-col items-center gap-4">
-        <AdUnit type="billboard" showOn="desktop" />
-        <AdUnit type="leaderboardSm" showOn="tablet" />
-        <AdUnit type="mobileBanner" showOn="mobile" />
-      </div>
+    <>
+      <SEO canonical="/" schema={siteSchema} />
 
-      <Hero />
+      <section className="bg-brand text-white">
+        <div className="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <h1 className="text-[2.2rem] sm:text-5xl">West Bengal government schemes, explained plainly</h1>
+            <p className="mt-4 max-w-xl text-lg text-white/90">
+              What each scheme pays, who qualifies and where to apply. {schemes.length} schemes, compared with their sources on {formatDate(siteReviewedAt)}.
+            </p>
+            <div className="mt-6 max-w-xl"><SearchBar /></div>
+            <p className="mt-4"><a href="#check" className="font-semibold text-sun underline underline-offset-4">Or check which schemes you can apply for</a></p>
+            <p className="mt-4 text-base text-white/85">We are a private information site, not a government office.</p>
+          </div>
 
-      <section className="max-w-7xl mx-auto px-4 py-10 md:py-14">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-600">Why this portal exists</p>
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-              A practical guide to public welfare schemes in West Bengal
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Scheme Bangla helps residents discover welfare and development opportunities offered by the Government of West Bengal and central departments. Instead of scattering information across multiple portals, this directory brings core details together in a more searchable and structured format.
-            </p>
-            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every scheme page highlights the purpose, likely beneficiaries, documents, and official application routes so visitors can make a more informed decision before applying.
-            </p>
+          <div>
+            <h2 className="text-xl">Changed in 2026</h2>
+            <dl className="mt-3 border-t border-white/35">
+              {[
+                ["Lakshmir Bhandar", "Annapurna Yojana", "₹3,000 a month", "annapurna-yojana"],
+                ["Krishak Bandhu", "Krishak Samman Nidhi", "₹4,000 or ₹6,000 a year", "mukhyamantri-krishak-samman-nidhi"],
+                ["Yuba Sathi", "BHARSHA", "₹1,500 or ₹2,000 a month", "bharsha"],
+                ["Kanyashree", "Kanyaratna", "Same portal, new name", "kanyashree-prakalpa"],
+              ].map(([old, now, pays, slug]) => (
+                <div key={slug} className="grid grid-cols-[2fr_3fr] gap-4 border-b border-white/35 py-3">
+                  <dt className="text-white/80 line-through decoration-white/60">{old}</dt>
+                  <dd>
+                    <Link to={`/scheme/${slug}`} className="text-lg font-semibold text-sun hover:underline underline-offset-4">{now}</Link>
+                    <span className="block text-base">{pays}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* Featured Schemes */}
-      <section className="max-w-7xl mx-auto px-4 py-12 md:py-16">
-        <SectionHeader
-          eyebrow="Flagship Programs"
-          title="Featured Schemes"
-          action={
-            <Link to="/search" className="text-sm font-semibold text-orange-600 hover:underline">
-              View all →
-            </Link>
-          }
-        />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featured.map((s) => (
-            <FeaturedSchemeCard key={s.id} scheme={s} />
+      <EligibilityForm />
+
+      <section className="wrap grid gap-12 py-8 lg:grid-cols-2">
+        <div>
+          <h2 className="text-3xl">Recent changes</h2>
+          <ul className="mt-5 border-t border-rule">
+            {updates.slice(0, 5).map((u) => (
+              <li key={u.date + u.title} className="border-b border-rule py-3">
+                <Link to={u.to} className="font-semibold text-brand hover:underline">{u.title}</Link>
+                <span className="block text-sm text-soft">{formatDate(u.date)}. {u.basis === "Notified" ? "Government notification" : "News reports"}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4"><Link className="link" to="/updates">All changes and source checks</Link></p>
+        </div>
+        <div>
+          <h2 className="text-3xl">Guides</h2>
+          <ul className="mt-5 border-t border-rule">
+            {guides.map((g) => (
+              <li key={g.slug} className="border-b border-rule py-3">
+                <Link to={`/guides/${g.slug}`} className="font-semibold text-brand hover:underline">{g.title}</Link>
+                <span className="block text-base text-soft">{g.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="wrap"><AdUnit /></div>
+
+      <section className="mt-8 bg-tint">
+        <div className="wrap py-12">
+          <h2 className="text-3xl">Browse by subject</h2>
+          <ul className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c) => (
+              <li key={c.key} className="border-b border-[#bdd0e2]">
+                <Link to={`/category/${encodeURIComponent(c.key)}`} className="flex min-h-12 items-center justify-between font-semibold hover:text-brand">
+                  {c.key}<span className="font-normal text-soft">{schemes.filter((s) => s.category === c.key).length}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap py-12">
+        <h2 className="text-3xl">Common questions</h2>
+        <div className="mt-5 grid gap-x-12 gap-y-7 md:grid-cols-2">
+          {faqs.map((f) => (
+            <div key={f.q}><h3 className="text-lg">{f.q}</h3><p className="mt-1 text-soft">{f.a}</p></div>
           ))}
         </div>
-
-        <div className="mt-10 flex flex-col items-center gap-4">
-          <AdUnit type="leaderboard" showOn="desktop" />
-          <AdUnit type="rectangle" />
-        </div>
       </section>
-
-      <section className="bg-slate-50 py-12 md:py-16 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <SectionHeader
-            eyebrow="Browse by Sector"
-            title="Scheme Categories"
-            action={
-              <Link to="/categories" className="text-sm font-semibold text-orange-600 hover:underline">
-                Browse all →
-              </Link>
-            }
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            {categories.map((c) => (
-              <CategoryCard key={c.key} category={c} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center py-6 gap-4">
-        <AdUnit type="leaderboardSm" showOn="tablet-desktop" />
-        <AdUnit type="rectangle" showOn="mobile" />
-      </div>
-
-      {/* Govt updates + Popular */}
-      <section className="max-w-7xl mx-auto px-4 py-12 md:py-16 grid lg:grid-cols-3 gap-8">
-        {/* Updates */}
-        <div className="lg:col-span-1">
-          <SectionHeader eyebrow="Latest News" title="Govt. Updates" />
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden">
-            {governmentUpdates.map((u) => (
-              <div key={u.id} className="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition flex gap-3">
-                <div className="shrink-0">
-                  <span className={
-                    "inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide " +
-                    (u.badge === "New" ? "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300"
-                      : u.badge === "Update" ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
-                      : u.badge === "Notice" ? "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
-                      : "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300")
-                  }>
-                    {u.badge}
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">{u.title}</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {new Date(u.date).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-col items-center gap-4 sticky top-6 z-10">
-            <AdUnit type="halfPage" showOn="desktop" />
-            <AdUnit type="rectangle" showOn="mobile-tablet" />
-          </div>
-        </div>
-
-        {/* Popular */}
-        <div className="lg:col-span-2">
-          <SectionHeader eyebrow="Trending Now" title="Popular Schemes" />
-          <div className="grid sm:grid-cols-2 gap-4">
-            {popular.slice(0, 4).map((s) => (
-              <SchemeCard key={s.id} scheme={s} />
-            ))}
-            <div className="sm:col-span-2 md:col-span-1 flex justify-center">
-              <AdUnit type="rectangle" />
-            </div>
-            {popular.slice(4, 5).map((s) => (
-              <SchemeCard key={s.id} scheme={s} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-50 py-12 md:py-16 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <SectionHeader
-            eyebrow="Complete Directory"
-            title="Scheme Directory"
-            action={
-              <Link to="/search" className="text-sm font-semibold text-orange-600 hover:underline">
-                Browse all {schemes.length}+ schemes →
-              </Link>
-            }
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {directory.slice(0, 3).map((s) => (
-              <SchemeCard key={s.id} scheme={s} />
-            ))}
-            <div className="sm:col-span-2 lg:col-span-1 xl:col-span-1 flex items-center justify-center">
-              <AdUnit type="rectangle" />
-            </div>
-            {directory.slice(3, 7).map((s) => (
-              <SchemeCard key={s.id} scheme={s} />
-            ))}
-            <div className="sm:col-span-2 lg:col-span-1 xl:col-span-1 flex items-center justify-center">
-              <AdUnit type="rectangle" />
-            </div>
-            {directory.slice(7, 10).map((s) => (
-              <SchemeCard key={s.id} scheme={s} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="max-w-5xl mx-auto px-4 py-12 md:py-16">
-        <SectionHeader eyebrow="Need Help?" title="Frequently Asked Questions" />
-        <FAQAccordion items={faqs} />
-      </section>
-
-      {/* Newsletter */}
-      <section className="max-w-7xl mx-auto px-4 pb-12 md:pb-16">
-        <Newsletter />
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center gap-4 pb-8">
-        <AdUnit type="leaderboard" showOn="desktop" />
-        <AdUnit type="leaderboardSm" showOn="tablet" />
-        <AdUnit type="mobileBanner" showOn="mobile" />
-      </div>
-    </main>
+    </>
   );
 }

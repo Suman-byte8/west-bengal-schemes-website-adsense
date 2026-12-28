@@ -1,38 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { useLocalStorage } from "../hooks/useLocalStorage";
-import { schemes as allSchemes, categories, departments } from "../data/schemes";
 
+const KEY = "wb-bookmarks";
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [bookmarks, setBookmarks] = useLocalStorage("wb-bookmarks", []);
+  // Start empty so the first client render matches the prerendered HTML, then load saved items.
+  const [bookmarks, setBookmarks] = useState([]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(saved)) setBookmarks(saved);
+    } catch { /* storage unavailable */ }
+  }, []);
 
-  const toggleBookmark = useCallback(
-    (id) => {
-      setBookmarks((prev) =>
-        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-      );
-    },
-    [setBookmarks]
-  );
+  const toggleBookmark = useCallback((id) => {
+    setBookmarks((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
+      return next;
+    });
+  }, []);
 
-  const isBookmarked = useCallback(
-    (id) => bookmarks.includes(id),
-    [bookmarks]
-  );
-
-  const value = useMemo(
-    () => ({
-      bookmarks,
-      toggleBookmark,
-      isBookmarked,
-      schemes: allSchemes,
-      categories,
-      departments,
-    }),
-    [bookmarks, toggleBookmark, isBookmarked]
-  );
-
+  const value = useMemo(() => ({ bookmarks, toggleBookmark, isBookmarked: (id) => bookmarks.includes(id) }), [bookmarks, toggleBookmark]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
