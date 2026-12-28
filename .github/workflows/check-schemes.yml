@@ -1,0 +1,48 @@
+name: Daily scheme source check
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 7:00 am in India
+  workflow_dispatch:
+
+permissions:
+  contents: write # save the new snapshot and check date
+  issues: write # open an issue when a source changes
+
+concurrency:
+  group: scheme-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read official sources
+        id: check
+        env:
+          REPORT_FILE: ${{ runner.temp }}/report.md
+        run: node scripts/check-schemes.mjs
+
+      # The issue comes first: if it fails, the snapshot is not saved and tomorrow's run finds the change again.
+      - name: Open an issue for changed sources
+        if: steps.check.outputs.changes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_FILE: ${{ runner.temp }}/report.md
+        run: gh issue create --title "Scheme sources changed on $(TZ=Asia/Kolkata date +%F)" --body-file "$REPORT_FILE"
+
+      - name: Save snapshot and check date
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-snapshots.json src/data/source-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: daily scheme source check"
+          git pull --rebase
+          git push

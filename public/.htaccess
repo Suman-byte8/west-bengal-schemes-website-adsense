@@ -1,11 +1,24 @@
+Options -Indexes -MultiViews
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 RewriteBase /
 
-# Handle SPA routing
-RewriteRule ^index\.html$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+# Old scheme addresses. The build replaces the next line with one rule per renamed scheme.
+# REDIRECTS
 
-# Disable directory listings
-Options -Indexes
+# Serve the prerendered file for a clean address, with or without a final slash
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# Hashed files never change. HTML must stay fresh.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
