@@ -45,7 +45,7 @@ export default function GuideDetails() {
             </Fragment>
           ))}
         </article>
-        <aside className="hidden lg:block"><div className="sticky top-24"><AdUnit type="side" className="mt-0" /></div></aside>
+        <aside className="hidden lg:block"><div className="sticky top-32"><AdUnit type="side" className="mt-0" /></div></aside>
       </div>
       <h2 className="mt-12 text-2xl">Schemes in this guide</h2>
       <ul className="mt-4 border-t-2 border-ink">{g.related.map((r) => schemes.find((s) => s.slug === r)).filter(Boolean).map((s) => <SchemeRow key={s.id} scheme={s} />)}</ul>

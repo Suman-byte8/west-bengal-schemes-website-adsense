@@ -58,6 +58,29 @@ export default function SchemeDetails() {
 
       <div className="wrap grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="min-w-0 max-w-[72ch] space-y-10">
+          {s.currentUpdates?.length > 0 && (
+            <section id="current-updates" className="border-l-4 border-brand bg-tint p-5">
+              <h2 className="text-2xl">Current updates</h2>
+              <p className="mt-1 text-sm text-soft">Key checks and recent changes to keep in mind before you apply or expect a payout.</p>
+              <ul className="mt-4 space-y-4">
+                {s.currentUpdates.map((u) => (
+                  <li key={u.title} className="border-t border-[#bdd0e2] pt-3 first:border-t-0 first:pt-0">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="text-xs font-bold uppercase tracking-wide text-leaf">{u.type}</span>
+                      {u.date && <span className="text-sm text-soft">{formatDate(u.date)}</span>}
+                    </div>
+                    <h3 className="mt-1 text-lg">{u.title}</h3>
+                    <p className="mt-1 text-base">{u.detail}</p>
+                    {u.link && (
+                      <p className="mt-1 text-base">
+                        <a className="link font-semibold" href={u.link.url} target="_blank" rel="noopener noreferrer">{u.link.label}</a>
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section>
             <h2 className="text-2xl">How it works</h2>
             {s.about.map((p) => <p key={p} className="mt-3">{p}</p>)}
@@ -91,7 +114,7 @@ export default function SchemeDetails() {
           </section>
         </article>
 
-        <aside className="hidden lg:block"><div className="sticky top-24"><AdUnit type="side" className="mt-0" /></div></aside>
+        <aside className="hidden lg:block"><div className="sticky top-32"><AdUnit type="side" className="mt-0" /></div></aside>
       </div>
 
       {(related.length > 0 || reading.length > 0) && (

@@ -61,7 +61,7 @@ export default function Home() {
             {updates.slice(0, 5).map((u) => (
               <li key={u.date + u.title} className="border-b border-rule py-3">
                 <Link to={u.to} className="font-semibold text-brand hover:underline">{u.title}</Link>
-                <span className="block text-sm text-soft">{formatDate(u.date)}. {u.basis === "Notified" ? "Government notification" : "News reports"}</span>
+                <span className="block text-sm text-soft">{formatDate(u.date)}. {u.basis === "Notified" ? "Government notification" : u.basis === "Ongoing" ? "Ongoing requirement" : "News reports"}</span>
               </li>
             ))}
           </ul>

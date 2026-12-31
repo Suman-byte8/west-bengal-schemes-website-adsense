@@ -87,4 +87,30 @@ export const guides = [
       { h: "If you have already shared your details", list: ["Call your bank at once and ask it to block transactions.", "Call the national cybercrime helpline, 1930, or report at cybercrime.gov.in.", "Lock your Aadhaar biometrics on the UIDAI website or app."] },
     ],
   },
+  {
+    slug: "aadhaar-seeding-ekyc-dbt-checks",
+    title: "Aadhaar seeding, e-KYC and DBT checks before you apply",
+    summary: "Why payments fail even after approval, and how to check NPCI mapping, e-KYC, Farmer ID, NSP OTR and electoral roll status.",
+    lastUpdated: REVIEWED,
+    related: ["annapurna-yojana", "bharsha", "mukhyamantri-krishak-samman-nidhi", "pm-kisan-samman-nidhi", "rajya-khadya-suraksha-yojana", "pradhan-mantri-ayushman-bharat-yojana"],
+    sections: [
+      { p: ["Most West Bengal and central schemes now reject or hold payouts when an automated database check fails. Being eligible on paper is not enough — check these items before expecting money or free rations."] },
+      { h: "1. Aadhaar seeding is not the same as Aadhaar linking", list: [
+        "Linking Aadhaar to your bank account only completes KYC. To receive Direct Benefit Transfer (DBT) money, your bank must map the account on the NPCI mapper.",
+        "Check your live status on myaadhaar.uidai.gov.in (Bank Seeding Status) or on npci.org.in under Consumer → Bharat Aadhaar Seeding Enabler (BASE).",
+        "If seeding is inactive or points to an old or closed account, visit your active home branch with your Aadhaar card and passbook and submit an NPCI Aadhaar seeding consent form.",
+        "Use an active single-holder savings account in your own name. Joint, dormant or frozen accounts often bounce automated DBT payouts." ] },
+      { h: "2. Match names and dates of birth", p: ["A spelling difference or mismatched date of birth between your Aadhaar card, bank passbook and scheme form is one of the most common reasons payments stall. Fix mismatches before applying or registering at a camp."] },
+      { h: "3. Complete scheme-specific e-KYC", table: { head: ["Scheme", "Where to complete it", "How"], rows: [
+        ["PM-KISAN", "pmkisan.gov.in", "OTP, face auth on the PM-KISAN app, or biometrics at a CSC"],
+        ["Ration cards (RKSY / PMGKAY)", "food.wb.gov.in or ration shop", "Aadhaar OTP online or free fingerprint scan on the e-PoS machine"],
+        ["Ayushman Bharat / 70+ Vay Vandana", "beneficiary.nha.gov.in or Ayushman App", "Aadhaar OTP online, CSC, or hospital Arogya Mitra desk"],
+        ["PM Ujjwala Yojana", "LPG distributor or oil company app", "Delivery agent, distributor biometric scan, or app + Aadhaar FaceRD"] ] } },
+      { h: "4. Other current ID checks to keep ready", list: [
+        "AgriStack Farmer ID: farmers should link Aadhaar with Banglarbhumi land records on the AgriStack portal to streamline PM-KISAN, KCC and state farm checks.",
+        "NSP One-Time Registration (OTR): students applying to NSP-linked scholarships such as OASIS need a 14-digit OTR ID generated with Face Authentication.",
+        "SIR 2026 final electoral roll: schemes such as BHARSHA require your name on the final roll (EPIC, Part and Serial numbers), or proof of a pending SIR Appellate Tribunal or CAA case." ] },
+      { h: "5. Every official check is free", p: ["You never need to pay an agent for Aadhaar seeding checks, PM-KISAN e-KYC, ration card e-KYC, Ayushman card generation or NSP OTR registration. Check addresses carefully so they end in gov.in, wb.gov.in, nic.in or npci.org.in."] },
+    ],
+  },
 ];
