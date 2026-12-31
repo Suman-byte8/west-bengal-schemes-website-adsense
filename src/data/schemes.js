@@ -17,6 +17,43 @@ const state = (page) => ({
   url: `https://wb.gov.in/government-schemes-details-${page}.aspx`,
 });
 
+const U = {
+  aadhaarSeed: {
+    type: "Ongoing · Aadhaar seeding",
+    title: "Aadhaar seeding is currently ongoing",
+    detail: "Aadhaar seeding and NPCI DBT mapping are currently ongoing. Linking Aadhaar for basic KYC is not enough — ask your bank branch to map your active account on the NPCI mapper so payouts do not bounce.",
+    link: { label: "Check bank seeding status on myAadhaar", url: "https://myaadhaar.uidai.gov.in/" },
+  },
+  aadhaarSole: {
+    type: "Ongoing · Aadhaar seeding",
+    title: "Aadhaar seeding is currently ongoing (single-holder account)",
+    detail: "Aadhaar seeding and NPCI DBT mapping are currently ongoing. Use an active single-holder savings account in your own name mapped on NPCI for DBT; joint, dormant or frozen accounts frequently fail automated routing.",
+    link: { label: "Check NPCI mapping on the BASE portal", url: "https://www.npci.org.in/" },
+  },
+  nameMatch: {
+    type: "Verification",
+    title: "Match your name and date of birth",
+    detail: "Keep your name spelling and date of birth identical across your Aadhaar card, bank passbook and scheme application. Mismatches often hold up verification or payments.",
+  },
+  sir2026: {
+    type: "Electoral roll",
+    title: "SIR 2026 final electoral roll check",
+    detail: "Confirm that your name appears in the final electoral roll after SIR 2026 (EPIC, Part and Serial numbers), or keep proof of a pending SIR Appellate Tribunal or CAA case.",
+  },
+  nspOtr: {
+    type: "Registration",
+    title: "NSP One-Time Registration (OTR) and Face Auth",
+    detail: "Generate your 14-digit OTR ID using Aadhaar and mobile OTP verification, plus Face Authentication through the NSP OTR and Aadhaar FaceRD apps.",
+    link: { label: "Open National Scholarship Portal (NSP)", url: "https://scholarships.gov.in/" },
+  },
+  farmerId: {
+    type: "Farmer ID",
+    title: "AgriStack Farmer ID (West Bengal Farmer Registry)",
+    detail: "Register for a unique Farmer ID linked to your Aadhaar and Banglarbhumi land records to streamline verification for PM-KISAN, KCC and other farm benefits.",
+    link: { label: "Open AgriStack portal", url: "https://agristack.gov.in/" },
+  },
+};
+
 export const siteReviewedAt = REVIEWED;
 
 export const categories = [
@@ -53,6 +90,11 @@ export const schemes = [
     watchOut: "Some news reports also mention income ceilings. The state portal's scheme page does not list one, so ask at the BDO or ward office if you are unsure. You cannot receive BHARSHA while covered by Annapurna.",
     applicationMode: "Both", applicationLink: "https://socialregistry.wb.gov.in/", officialWebsite: "https://wb.gov.in/government-schemes-details-annaapurna-yojana.aspx",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      U.aadhaarSole,
+      U.nameMatch,
+      { type: "Transition", title: "Moved from Lakshmir Bhandar", detail: "Existing Lakshmir Bhandar beneficiaries do not need to apply again. Check the Social Registry tracker if your payout is delayed or flagged for Aadhaar e-KYC or seeding issues.", link: { label: "Open Social Registry portal", url: "https://socialregistry.wb.gov.in/" } },
+    ],
     sources: [state("annaapurna-yojana"), { label: "Social Registry portal", url: "https://socialregistry.wb.gov.in/" }],
     tags: ["women", "monthly allowance", "Lakshmir Bhandar", "DBT"], lastUpdated: REVIEWED,
   },
@@ -72,6 +114,11 @@ export const schemes = [
     watchOut: "Websites that offer a BHARSHA application form today are not official. The official portal currently has a sign-in for officers only.",
     applicationMode: "To be announced", applicationLink: "https://bharsha.wb.gov.in/", officialWebsite: "https://bharsha.wb.gov.in/",
     status: "In force from 1 Jan 2027", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "Launch", date: "2027-01-01", title: "Takes effect on 1 January 2027", detail: "Your age (21 to 45) is counted on 1 January 2027. The department has not yet opened a public form for new applications — avoid unofficial sites offering BHARSHA registration." },
+      U.aadhaarSole,
+      U.sir2026,
+    ],
     sources: [{ label: "Notification 1277/DYS/1S-03/2026 (PDF)", url: "https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" }, { label: "BHARSHA portal", url: "https://bharsha.wb.gov.in/" }],
     tags: ["youth", "unemployment allowance", "Yuba Sathi", "Yuva Shakti", "2027"], lastUpdated: REVIEWED,
   },
@@ -91,6 +138,12 @@ export const schemes = [
     watchOut: "The notification describes two equal instalments, one in the Kharif season and one in Rabi. News reports in December 2026 described a single payment instead. Two beneficiaries cannot share one bank account.",
     applicationMode: "Offline", applicationLink: "https://krishakbandhu.wb.gov.in/", officialWebsite: "https://krishakbandhu.wb.gov.in/",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Aadhaar-linked DBT account in West Bengal", detail: "Your bank account must be Aadhaar-seeded, DBT-enabled and held at a branch inside West Bengal with your mobile number linked. Two beneficiaries cannot share the same account.", link: { label: "Check bank seeding status on myAadhaar", url: "https://myaadhaar.uidai.gov.in/" } },
+      U.farmerId,
+      { type: "Name update", date: "2026-12-08", title: "New name announced, portal unchanged", detail: "Atal Krishak Samriddhi Yojana (and later Atal Krishak Samman Nidhi) have been announced in news reports, though the official portal still displays Mukhyamantri Krishak Samman Nidhi." },
+      { type: "Land rule", title: "Land held on 1 July 2026", detail: "Ensure your land record is mutated in your own name. Land bought, gifted or partitioned after 1 July 2026 does not count for five years, except inherited land." },
+    ],
     sources: [{ label: "Notification 1128-AG, 29 October 2026 (PDF)", url: "https://krishakbandhu.wb.gov.in/download_notification16" }, { label: "Scheme portal", url: "https://krishakbandhu.wb.gov.in/" }, { label: "IANS report on the 8 December renaming", url: "https://english.punjabkesari.com/india/cm-adhikari-announces-change-of-name-of-farmers-insurance-scheme-in-west-bengal" }],
     tags: ["farmers", "Krishak Bandhu", "Atal Krishak Samriddhi", "Atal Krishak Samman Nidhi", "land"], lastUpdated: REVIEWED,
   },
@@ -110,6 +163,10 @@ export const schemes = [
     watchOut: "Bookmarks to the old address, wbkanyashree.gov.in, no longer open. Use kanyashree.wb.gov.in.",
     applicationMode: "Offline", applicationLink: "https://kanyashree.wb.gov.in/", officialWebsite: "https://kanyashree.wb.gov.in/",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Student's own Aadhaar-seeded account", detail: "The scholarship and one-time grant go only to an active single-holder bank account in the girl's own name. Verify NPCI DBT mapping before your school or college uploads the form.", link: { label: "Check bank seeding status on myAadhaar", url: "https://myaadhaar.uidai.gov.in/" } },
+      { type: "Portal", title: "New portal address and 2027 amount status", detail: "Use kanyashree.wb.gov.in (the old wbkanyashree.gov.in no longer opens). Higher 2027 amounts reported online are not yet reflected on the official FAQ." },
+    ],
     sources: [{ label: "Kanyaratna FAQ on the official portal", url: "https://kanyashree.wb.gov.in/faq" }, { label: "Guide reporting the 2027 amounts (not official)", url: "https://bengaleduhub.in/kanyashree-prakalpa-2026-status-check-upgrade/" }],
     tags: ["girls", "Kanyashree", "scholarship", "K1", "K2"], lastUpdated: REVIEWED,
   },
@@ -129,6 +186,10 @@ export const schemes = [
     watchOut: "The Ayushman card is free. Do not pay an agent for it.",
     applicationMode: "Both", applicationLink: "https://beneficiary.nha.gov.in/", officialWebsite: "https://pmjay.gov.in/",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "e-KYC", title: "Aadhaar e-KYC for Ayushman and 70+ Vay Vandana cards", detail: "Complete free e-KYC using Aadhaar OTP on the NHA beneficiary portal, the Ayushman App, or a Common Service Centre. Senior citizens aged 70+ qualify regardless of income and must complete a separate e-KYC.", link: { label: "Open NHA Beneficiary Portal", url: "https://beneficiary.nha.gov.in/" } },
+      { type: "No fee", title: "Card creation is free", detail: "Do not pay an agent for your Ayushman card. For help with e-KYC errors, call the national helpline at 14555." },
+    ],
     sources: [state("pradhan-mantri-ayushman-bharat-yojana"), { label: "Beneficiary portal", url: "https://beneficiary.nha.gov.in/" }],
     tags: ["health insurance", "hospital", "Ayushman card", "70+"], lastUpdated: REVIEWED,
   },
@@ -148,6 +209,10 @@ export const schemes = [
     watchOut: "Do not assume your Swasthya Sathi card has turned into an Ayushman card automatically.",
     applicationMode: "Offline", applicationLink: "https://swasthyasathi.gov.in/", officialWebsite: "https://swasthyasathi.gov.in/",
     status: "In transition", basis: "reported",
+    currentUpdates: [
+      { type: "Transition", title: "Confirm card acceptance before hospital admission", detail: "No public order gives a final closing date for Swasthya Sathi cards. Check your PM-JAY eligibility on the NHA portal and call the hospital or 18003455384 before a planned admission.", link: { label: "Check Ayushman Bharat eligibility", url: "https://beneficiary.nha.gov.in/" } },
+      { type: "e-KYC", title: "Keep Aadhaar ready for switching", detail: "When moving to Ayushman Bharat, you will need each family member's Aadhaar card and linked mobile number for e-KYC." },
+    ],
     sources: [{ label: "Swasthya Sathi portal", url: "https://swasthyasathi.gov.in/" }, { label: "Outlook Money, 15 August 2026", url: "https://www.outlookmoney.com/personal-finance/ayushman-bharat-scheme-to-roll-out-in-west-bengal-from-august-16" }],
     tags: ["health card", "Mukhyamantri Swasthya Bima", "hospital"], lastUpdated: REVIEWED,
   },
@@ -167,6 +232,10 @@ export const schemes = [
     watchOut: "Nobody can add your name to the list for a fee. The Panchayat helpline is 1800 889 9451, and the department's website takes complaints.",
     applicationMode: "Offline", applicationLink: "https://prd.wb.gov.in/", officialWebsite: "https://prd.wb.gov.in/",
     status: "Active", basis: "reported",
+    currentUpdates: [
+      { type: "Rename", date: "2026-08-06", title: "Renamed from Banglar Bari", detail: "Second instalments of ₹60,000 were released to verified families whose construction reached lintel level. Confirm your status and upcoming inspection schedule with your Gram Panchayat." },
+      U.aadhaarSeed,
+    ],
     sources: [{ label: "The Week, 6 August 2026", url: "https://www.theweek.in/news/india/2026/08/06/paschim-banga-awas-second-installment.html" }, { label: "Panchayats & Rural Development Department", url: "https://prd.wb.gov.in/" }],
     tags: ["rural housing", "Banglar Bari", "pucca house"], lastUpdated: REVIEWED,
   },
@@ -182,6 +251,10 @@ export const schemes = [
     steps: ["Run the eligibility check on the PMAY-U 2.0 portal and sign in with Aadhaar.", "Choose your route and complete family, income and housing details.", "Upload the documents.", "Your municipality verifies the application; track it on the same portal."],
     applicationMode: "Online", applicationLink: "https://pmaymis.gov.in/", officialWebsite: "https://pmay-urban.gov.in/",
     status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "e-KYC", title: "Active Aadhaar-linked mobile required", detail: "PMAY-U 2.0 login and status tracking require OTP verification on your Aadhaar-linked mobile number." },
+    ],
     sources: [state("pradhan-mantri-awas-yojana"), { label: "PMAY-U portal", url: "https://pmay-urban.gov.in/" }],
     tags: ["urban housing", "home loan", "PMAY"], lastUpdated: REVIEWED,
   },
@@ -198,6 +271,11 @@ export const schemes = [
     watchOut: "Missing e-KYC stops payments. If you receive PM-KISAN you cannot also take the state's ₹4,000 or ₹6,000 payment.",
     applicationMode: "Both", applicationLink: "https://pmkisan.gov.in/", officialWebsite: "https://pmkisan.gov.in/",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "e-KYC", title: "Mandatory PM-KISAN e-KYC", detail: "Instalments stop if e-KYC is pending. Complete it free via OTP on pmkisan.gov.in, face authentication on the PM-KISAN app, or biometrics at a Common Service Centre (CSC).", link: { label: "Complete e-KYC on PM-KISAN", url: "https://pmkisan.gov.in/" } },
+      U.aadhaarSeed,
+      U.farmerId,
+    ],
     sources: [state("pradhan-mantri-kisan-samman-nidhi"), { label: "State notification 1128-AG on the top-up (PDF)", url: "https://krishakbandhu.wb.gov.in/download_notification16" }],
     tags: ["farmers", "PM Kisan", "e-KYC"], lastUpdated: REVIEWED,
   },
@@ -212,7 +290,12 @@ export const schemes = [
     documents: ["Identity and address proof", "Land ownership or tenancy papers", "Passport-size photographs", "Details of your crops"],
     steps: ["Visit your commercial, rural or cooperative bank branch, or apply on the bank's website.", "Submit the form with land and crop details.", "The bank sets a limit based on your cropping pattern.", "Review the limit with the bank every few years."],
     applicationMode: "Both", applicationLink: "https://fasalrin.gov.in/", officialWebsite: "https://fasalrin.gov.in/",
-    status: "Active", basis: "official", sources: [state("kisan-credit-card")], tags: ["farm loan", "KCC", "credit"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.farmerId,
+      { type: "Aadhaar seeding", title: "Keep Aadhaar and land records synced", detail: "Banks verify Aadhaar KYC and mutated land/tenancy records when sanctioning or renewing subsidised KCC limits." },
+    ],
+    sources: [state("kisan-credit-card")], tags: ["farm loan", "KCC", "credit"], lastUpdated: REVIEWED,
   },
   {
     id: 52, slug: "agriculture-infrastructure-fund", name: "Agriculture Infrastructure Fund", bn: "কৃষি পরিকাঠামো তহবিল",
@@ -252,7 +335,11 @@ export const schemes = [
     documents: ["Identity and business details for registration", "Insurance papers for the premium support", "Investment records for a performance grant"],
     steps: ["Register on the National Fisheries Digital Platform.", "Choose insurance, grant or credit support.", "Upload the documents for that component and submit.", "Approved money is paid to your bank account."],
     applicationMode: "Online", applicationLink: "https://pmmsy.dof.gov.in/", officialWebsite: "https://pmmsy.dof.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-matsya-kisan-samridhi-sah-yojana")], tags: ["fisheries", "aquaculture", "insurance"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+    ],
+    sources: [state("pradhan-mantri-matsya-kisan-samridhi-sah-yojana")], tags: ["fisheries", "aquaculture", "insurance"], lastUpdated: REVIEWED,
   },
   {
     id: 22, slug: "old-age-pension-west-bengal", name: "Old age pension", bn: "বার্ধক্য ভাতা",
@@ -270,6 +357,11 @@ export const schemes = [
     watchOut: "Being on the old waiting list no longer reserves a place.",
     applicationMode: "Offline", applicationLink: "https://wb.gov.in/government-schemes.aspx", officialWebsite: "https://wb.gov.in/government-schemes.aspx",
     status: "Active", basis: "reported", featured: true,
+    currentUpdates: [
+      { type: "Amount & list", date: "2026-09-07", title: "Raised to ₹1,500; old waiting list scrapped", detail: "The pension rose from ₹1,000 to ₹1,500 from August 2026. If you were on the earlier waiting list, register again at a Jan Kalyan camp or your BDO/municipal office." },
+      U.aadhaarSeed,
+      U.nameMatch,
+    ],
     sources: [{ label: "Millennium Post, 8 September 2026", url: "https://www.millenniumpost.in/bengal/bengal-to-raise-welfare-pensionsredraw-beneficiary-list-says-cm-675145" }, { label: "TV9 Bangla, 7 September 2026", url: "https://tv9bangla.com/kolkata/west-bengal-hikes-widow-old-age-and-disability-pension-to-rs-1500-cm-suvendu-adhikari-cancels-old-waiting-list-1344677.html" }],
     tags: ["pension", "old age", "Jan Kalyan camp"], lastUpdated: REVIEWED,
   },
@@ -284,7 +376,12 @@ export const schemes = [
     documents: ["Age proof", "Caste certificate", "Identity proof", "Bank account details"],
     steps: ["Collect the form at your Gram Panchayat, municipality or BDO office.", "Submit it with the documents.", "Local officers verify the application before the pension is sanctioned."],
     applicationMode: "Offline", applicationLink: "https://wb.gov.in/government-schemes-details-jai-johar-old-age-pensionfor-st-communities.aspx", officialWebsite: "https://wb.gov.in/government-schemes-details-jai-johar-old-age-pensionfor-st-communities.aspx",
-    status: "Active", basis: "official", sources: [state("jai-johar-old-age-pensionfor-st-communities")], tags: ["pension", "ST", "tribal"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Amount check", title: "Confirm the revised ₹1,500 rate", detail: "Ask your BDO or Gram Panchayat office whether the August 2026 pension hike to ₹1,500 applies to Jai Johar." },
+    ],
+    sources: [state("jai-johar-old-age-pensionfor-st-communities")], tags: ["pension", "ST", "tribal"], lastUpdated: REVIEWED,
   },
   {
     id: 10, slug: "taposili-bandhu-scheme", name: "Taposili Bandhu pension", bn: "তপশিলি বন্ধু",
@@ -297,7 +394,12 @@ export const schemes = [
     documents: ["Proof of age", "SC certificate", "Residence proof", "Bank account details"],
     steps: ["Collect the form from the BDO or municipality office.", "Return it with the documents.", "Payment starts after local verification and approval."],
     applicationMode: "Offline", applicationLink: "https://www.anagrasarkalyan.gov.in/", officialWebsite: "https://www.anagrasarkalyan.gov.in/",
-    status: "Active", basis: "official", sources: [state("taposili-bandhu-scheme")], tags: ["pension", "SC"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Amount check", title: "Confirm the revised ₹1,500 rate", detail: "The state portal still lists ₹1,000 a month. Ask your BDO or municipal office whether the August 2026 hike to ₹1,500 covers Taposili Bandhu." },
+    ],
+    sources: [state("taposili-bandhu-scheme")], tags: ["pension", "SC"], lastUpdated: REVIEWED,
   },
   {
     id: 21, slug: "widow-pension-west-bengal", name: "Widow pension", bn: "বিধবা ভাতা",
@@ -311,6 +413,11 @@ export const schemes = [
     steps: ["If you are 25 to 60, compare with Annapurna Yojana first.", "Otherwise register at a Jan Kalyan camp or your BDO or municipal office.", "Keep the acknowledgement for the verification visit."],
     applicationMode: "Offline", applicationLink: "https://wb.gov.in/government-schemes.aspx", officialWebsite: "https://wb.gov.in/government-schemes.aspx",
     status: "Active", basis: "reported",
+    currentUpdates: [
+      { type: "Amount & list", date: "2026-09-07", title: "Raised to ₹1,500; old waiting list scrapped", detail: "Widows aged 25 to 60 should compare Annapurna Yojana (₹3,000/month) before registering. Those on the old waiting list must register again at a Jan Kalyan camp." },
+      U.aadhaarSeed,
+      U.nameMatch,
+    ],
     sources: [{ label: "Millennium Post, 8 September 2026", url: "https://www.millenniumpost.in/bengal/bengal-to-raise-welfare-pensionsredraw-beneficiary-list-says-cm-675145" }],
     tags: ["pension", "widow"], lastUpdated: REVIEWED,
   },
@@ -326,6 +433,11 @@ export const schemes = [
     steps: ["Register at a Jan Kalyan camp or your BDO or municipal office.", "Carry the original disability certificate for verification.", "If you are 21 to 45 and out of work, also read the BHARSHA conditions."],
     applicationMode: "Offline", applicationLink: "https://wb.gov.in/government-schemes.aspx", officialWebsite: "https://wb.gov.in/government-schemes.aspx",
     status: "Active", basis: "reported",
+    currentUpdates: [
+      { type: "Amount & rule", date: "2026-09-07", title: "Raised to ₹1,500; allowed with BHARSHA", detail: "Manabik rose to ₹1,500 from August 2026. Unlike most other social security schemes, receiving Manabik does not disqualify you from BHARSHA." },
+      U.aadhaarSeed,
+      U.nameMatch,
+    ],
     sources: [{ label: "Millennium Post, 8 September 2026", url: "https://www.millenniumpost.in/bengal/bengal-to-raise-welfare-pensionsredraw-beneficiary-list-says-cm-675145" }, { label: "BHARSHA notification, clause A6 (PDF)", url: "https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" }],
     tags: ["disability", "Manabik", "Divyangjan", "pension"], lastUpdated: REVIEWED,
   },
@@ -341,6 +453,10 @@ export const schemes = [
     steps: ["Download the revised application form, or sign up on the Rupashree portal.", "Submit it before the wedding at the BDO, SDO or municipal office if applying on paper.", "Use Track Application to follow it."],
     applicationMode: "Both", applicationLink: "https://rupashree.wb.gov.in/", officialWebsite: "https://rupashree.wb.gov.in/",
     status: "Active", basis: "reported",
+    currentUpdates: [
+      U.aadhaarSole,
+      U.nameMatch,
+    ],
     sources: [{ label: "Rupashree Online portal", url: "https://rupashree.wb.gov.in/" }, { label: "Guide to women's schemes (not official)", url: "https://devikon.org.in/wb-schemes/west-bengal-schemes-for-women/" }],
     tags: ["marriage", "grant"], lastUpdated: REVIEWED,
   },
@@ -369,6 +485,10 @@ export const schemes = [
     steps: ["Register as a student on the WBSCC portal.", "Complete the application and upload documents.", "Your institution verifies it and forwards it to the bank.", "Call 1800-102-8014 if it is stuck."],
     applicationMode: "Online", applicationLink: "https://wbscc.wb.gov.in/", officialWebsite: "https://wbscc.wb.gov.in/",
     status: "Active", basis: "official", featured: true,
+    currentUpdates: [
+      { type: "Verification", title: "Track institution verification", detail: "Delays usually happen at the school or college verification step before the bank receives the file. Follow up with your institution if status does not move." },
+      U.nameMatch,
+    ],
     sources: [state("west-bengal-student-credit-card-scheme"), { label: "WBSCC portal", url: "https://wbscc.wb.gov.in/" }],
     tags: ["education loan", "students", "WBSCC"], lastUpdated: REVIEWED,
   },
@@ -384,7 +504,13 @@ export const schemes = [
     steps: ["Read the notice on the SVMCM home page for the session that is open.", "Register, choosing Topper or Non-Topper.", "Upload documents and submit.", "Ask your institution to verify the application promptly; late verification is a common cause of rejection."],
     watchOut: "The helpline is 1800-102-8014 and the email is helpdesk.svmcm-wb@gov.in.",
     applicationMode: "Online", applicationLink: "https://svmcm.wb.gov.in/", officialWebsite: "https://svmcm.wb.gov.in/",
-    status: "Check portal for dates", basis: "official", sources: [{ label: "SVMCM portal", url: "https://svmcm.wb.gov.in/" }], tags: ["SVMCM", "merit", "Bikash Bhavan"], lastUpdated: REVIEWED,
+    status: "Check portal for dates", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      U.nameMatch,
+      { type: "Portal", title: "Confirm the 2026-27 opening date", detail: "The portal last showed a 2025-26 reopened deadline of 18 December 2026. Check svmcm.wb.gov.in for the 2026-27 session notice before preparing fresh documents.", link: { label: "Open SVMCM portal", url: "https://svmcm.wb.gov.in/" } },
+    ],
+    sources: [{ label: "SVMCM portal", url: "https://svmcm.wb.gov.in/" }], tags: ["SVMCM", "merit", "Bikash Bhavan"], lastUpdated: REVIEWED,
   },
   {
     id: 7, slug: "shikshashree-scheme", name: "Shikshasree", bn: "শিক্ষাশ্রী",
@@ -397,7 +523,12 @@ export const schemes = [
     documents: ["Caste certificate", "Bank account in the student's name", "Income details requested by the school"],
     steps: ["Tell the headmaster or headmistress that your child is eligible.", "Give the school the caste certificate and bank details.", "The school submits the application."],
     applicationMode: "Offline", applicationLink: "https://www.anagrasarkalyan.gov.in/", officialWebsite: "https://www.anagrasarkalyan.gov.in/",
-    status: "Active", basis: "official", sources: [state("west-bengal-shikshasree-scheme")], tags: ["SC", "ST", "school"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Aadhaar-seeded account in the student's name", detail: "The ₹800 annual grant is transferred directly by DBT. Ask the bank to confirm NPCI mapping on the student's account." },
+      U.nameMatch,
+    ],
+    sources: [state("west-bengal-shikshasree-scheme")], tags: ["SC", "ST", "school"], lastUpdated: REVIEWED,
   },
   {
     id: 56, slug: "medhashree-scheme", name: "Medhashree", bn: "মেধাশ্রী",
@@ -410,7 +541,12 @@ export const schemes = [
     documents: ["Caste certificate", "Income certificate", "Aadhaar card", "Bank account details"],
     steps: ["Give the documents to the school.", "The school enters the student on the portal and verifies the form.", "The department approves the payment."],
     applicationMode: "Offline", applicationLink: "https://www.anagrasarkalyan.gov.in/", officialWebsite: "https://www.anagrasarkalyan.gov.in/",
-    status: "Active", basis: "official", sources: [state("west-bengal-medhashree-scheme")], tags: ["OBC", "school"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Aadhaar-seeded account in the student's name", detail: "The ₹800 annual grant is transferred directly by DBT. Ask the bank to confirm NPCI mapping on the student's account." },
+      U.nameMatch,
+    ],
+    sources: [state("west-bengal-medhashree-scheme")], tags: ["OBC", "school"], lastUpdated: REVIEWED,
   },
   {
     id: 47, slug: "pre-matric-scholarship-sc-st-obc", name: "Pre-matric scholarship (SC, ST, OBC)", bn: "প্রি-ম্যাট্রিক বৃত্তি",
@@ -424,7 +560,13 @@ export const schemes = [
     steps: ["Create an NSP One-Time Registration (OTR) ID.", "Register or renew on OASIS for 2026-27.", "Upload documents and submit.", "Hand the printed form to your school for verification."],
     watchOut: "OASIS does not show a closing date on its home page. Ask your school or call 84 20 02 3311.",
     applicationMode: "Online", applicationLink: "https://oasis.wb.gov.in/", officialWebsite: "https://oasis.wb.gov.in/",
-    status: "Open for 2026-27", basis: "official", sources: [state("pre-matric-scholarship-for-sc-st-obc-students"), { label: "OASIS portal", url: "https://oasis.wb.gov.in/" }], tags: ["OASIS", "SC", "ST", "OBC"], lastUpdated: REVIEWED,
+    status: "Open for 2026-27", basis: "official",
+    currentUpdates: [
+      U.nspOtr,
+      U.aadhaarSeed,
+      { type: "Verification", title: "Complete school verification early", detail: "OASIS shows 2026-27 applications open without a closing date on the home page. Submit the printed form to your school promptly so it is verified in time." },
+    ],
+    sources: [state("pre-matric-scholarship-for-sc-st-obc-students"), { label: "OASIS portal", url: "https://oasis.wb.gov.in/" }], tags: ["OASIS", "SC", "ST", "OBC"], lastUpdated: REVIEWED,
   },
   {
     id: 48, slug: "post-matric-scholarship-scheme", name: "Post-matric scholarship (SC, ST, OBC)", bn: "পোস্ট-ম্যাট্রিক বৃত্তি",
@@ -437,7 +579,13 @@ export const schemes = [
     documents: ["Caste certificate", "Income certificate", "Mark sheets", "Aadhaar card", "Bank details"],
     steps: ["Create an NSP One-Time Registration (OTR) ID.", "Sign in to OASIS and choose your category.", "Check every field. You cannot edit after final submission.", "Submit the printout to your institution for verification."],
     applicationMode: "Online", applicationLink: "https://oasis.wb.gov.in/", officialWebsite: "https://oasis.wb.gov.in/",
-    status: "Open for 2026-27", basis: "official", sources: [state("post-matric-scholarship-scheme"), { label: "OASIS portal", url: "https://oasis.wb.gov.in/" }], tags: ["OASIS", "college", "SC", "ST", "OBC"], lastUpdated: REVIEWED,
+    status: "Open for 2026-27", basis: "official",
+    currentUpdates: [
+      U.nspOtr,
+      U.aadhaarSeed,
+      { type: "Verification", title: "Check every detail before final submit", detail: "You cannot edit an OASIS application after final submission. Print the form and submit it to your college or school for verification." },
+    ],
+    sources: [state("post-matric-scholarship-scheme"), { label: "OASIS portal", url: "https://oasis.wb.gov.in/" }], tags: ["OASIS", "college", "SC", "ST", "OBC"], lastUpdated: REVIEWED,
   },
   {
     id: 12, slug: "aikyashree-minority-scholarship", name: "Minority scholarships (NSP-WB)", formerly: "Aikyashree", bn: "সংখ্যালঘু বৃত্তি",
@@ -451,6 +599,11 @@ export const schemes = [
     steps: ["Register on the NSP-WB portal.", "Complete the form and upload documents.", "Submit before the closing date.", "Your institution verifies and forwards it."],
     applicationMode: "Online", applicationLink: "https://nspwb.wbmdfc.org/", officialWebsite: "https://wbmdfc.org/",
     status: "Check portal for dates", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      U.nameMatch,
+      { type: "Deadline", title: "Confirm fresh vs renewal closing date", detail: "Third-party guides give conflicting December 2026 deadlines. Confirm the live date directly on nspwb.wbmdfc.org or with your institution." },
+    ],
     sources: [state("pre-and-post-matric-scholarships-for-minority-students"), { label: "Guide on the 31 December date (not official)", url: "https://devikon.org.in/wb-schemes/aikyashree-nsp-wb-scholarship/" }],
     tags: ["Aikyashree", "WBMDFC", "minority"], lastUpdated: REVIEWED,
   },
@@ -505,7 +658,11 @@ export const schemes = [
     steps: ["Choose Register on e-Shram and enter your Aadhaar-linked mobile number.", "Verify with OTP.", "Add address, occupation, skills and bank details.", "Download the card. There is no fee."],
     watchOut: "The card does not itself pay a monthly amount. The ₹3,000 pension often mentioned with it is PM-SYM, which needs separate contributions.",
     applicationMode: "Both", applicationLink: "https://eshram.gov.in/", officialWebsite: "https://eshram.gov.in/",
-    status: "Active", basis: "official", sources: [state("e-shram-card")], tags: ["workers", "UAN", "labour"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Aadhaar-linked mobile and bank details", detail: "Keep your Aadhaar-linked mobile number, current occupation and bank account details updated on e-Shram so linked insurance and welfare benefits stay reachable.", link: { label: "Update details on e-Shram", url: "https://eshram.gov.in/" } },
+    ],
+    sources: [state("e-shram-card")], tags: ["workers", "UAN", "labour"], lastUpdated: REVIEWED,
   },
   {
     id: 19, slug: "bina-mulya-samajik-suraksha-yojana", name: "Bina Mulya Samajik Suraksha Yojana", bn: "বিনামূল্যে সামাজিক সুরক্ষা যোজনা",
@@ -518,7 +675,12 @@ export const schemes = [
     documents: ["Personal, occupation and nominee details", "Documents requested on the portal"],
     steps: ["Apply on the BM-SSY portal, or at the Labour Welfare Facilitation Centre in your block or municipality.", "Enter your nominee carefully; claims depend on it.", "After verification, keep the registration number (SSIN) and tell your nominee where it is."],
     applicationMode: "Both", applicationLink: "https://bmssy.wblabour.gov.in/", officialWebsite: "https://bmssy.wblabour.gov.in/",
-    status: "Active", basis: "official", sources: [state("bina-mulya-samajik-suraksha-yojana")], tags: ["workers", "provident fund", "BMSSY"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Nominee", title: "Keep nominee and SSIN number updated", detail: "Death and disability claims require accurate nominee records and your SSIN registration number." },
+    ],
+    sources: [state("bina-mulya-samajik-suraksha-yojana")], tags: ["workers", "provident fund", "BMSSY"], lastUpdated: REVIEWED,
   },
   {
     id: 24, slug: "west-bengal-migrant-worker-welfare-scheme", name: "Migrant Worker Welfare Scheme", bn: "পরিযায়ী শ্রমিক কল্যাণ প্রকল্প",
@@ -531,7 +693,11 @@ export const schemes = [
     documents: ["Mobile number for OTP", "Address and employment details", "Supporting documents requested on the portal"],
     steps: ["Register on the Karmasathi Parijayee Shramik portal with your mobile number.", "Submit your details to receive your MWIN number.", "Share the number with your nominee.", "To claim, sign in to the same portal and upload the supporting papers."],
     applicationMode: "Online", applicationLink: "https://wb.gov.in/government-schemes-details-west-bengal-migrant-worker-welfare-scheme.aspx", officialWebsite: "https://wb.gov.in/government-schemes-details-west-bengal-migrant-worker-welfare-scheme.aspx",
-    status: "Active", basis: "official", sources: [state("west-bengal-migrant-worker-welfare-scheme")], tags: ["Karmasathi", "Parijayee Shramik", "migrant"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Verification", title: "Update mobile, MWIN and nominee details", detail: "Register and confirm your active mobile number and nominee details before travelling outside West Bengal for work." },
+    ],
+    sources: [state("west-bengal-migrant-worker-welfare-scheme")], tags: ["Karmasathi", "Parijayee Shramik", "migrant"], lastUpdated: REVIEWED,
   },
   {
     id: 39, slug: "rajya-khadya-suraksha-yojana", name: "Rajya Khadya Suraksha Yojana", bn: "রাজ্য খাদ্য সুরক্ষা যোজনা",
@@ -544,7 +710,11 @@ export const schemes = [
     documents: ["Aadhaar card", "Address proof", "Income certificate", "Identity proof"],
     steps: ["Apply on the Food & Supplies portal, or collect a form from the local food office or ration shop.", "Verify your mobile number by OTP.", "Enter family, income and occupation details and upload documents.", "After verification, collect the card and use it at a fair price shop."],
     applicationMode: "Both", applicationLink: "https://food.wb.gov.in/", officialWebsite: "https://food.wb.gov.in/",
-    status: "Active", basis: "official", sources: [state("rajya-khadya-suraksha-yojana")], tags: ["ration card", "RKSY", "Khadya Sathi"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "e-KYC", title: "Mandatory Ration Card e-KYC and Aadhaar linking", detail: "Every member on the card must complete e-KYC — free via Aadhaar OTP on food.wb.gov.in or by fingerprint on the e-PoS machine at your ration shop. For mismatches, call 1967 or 1800-345-5505.", link: { label: "Complete e-KYC on Food & Supplies portal", url: "https://food.wb.gov.in/" } },
+    ],
+    sources: [state("rajya-khadya-suraksha-yojana")], tags: ["ration card", "RKSY", "Khadya Sathi"], lastUpdated: REVIEWED,
   },
   {
     id: 61, slug: "pm-garib-kalyan-anna-yojana", name: "PM Garib Kalyan Anna Yojana", bn: "প্রধানমন্ত্রী গরিব কল্যাণ অন্ন যোজনা",
@@ -557,7 +727,11 @@ export const schemes = [
     documents: ["Ration card"],
     steps: ["Look at the category printed on your ration card.", "If it is AAY or PHH, collect grain at your fair price shop.", "If you have no card, apply to the Food & Supplies Department first."],
     applicationMode: "Offline", applicationLink: "https://food.wb.gov.in/", officialWebsite: "https://dfpd.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-garib-kalyan-anna-yojana")], tags: ["ration", "PMGKAY", "food"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "e-KYC", title: "Mandatory member-wise e-KYC and Aadhaar linking", detail: "Every family member listed on an AAY or PHH card must complete Aadhaar e-KYC via food.wb.gov.in or free biometric scan at the ration shop e-PoS machine to keep receiving free grain.", link: { label: "Check or link on Food & Supplies portal", url: "https://food.wb.gov.in/" } },
+    ],
+    sources: [state("pradhan-mantri-garib-kalyan-anna-yojana")], tags: ["ration", "PMGKAY", "food"], lastUpdated: REVIEWED,
   },
   {
     id: 62, slug: "pm-jeevan-jyoti-bima", name: "PM Jeevan Jyoti Bima Yojana", bn: "জীবন জ্যোতি বিমা",
@@ -571,7 +745,11 @@ export const schemes = [
     steps: ["Ask your branch for the form, or enrol in net or mobile banking.", "Name a nominee and consent to auto-debit.", "Keep the balance available when the premium is due."],
     watchOut: "If the debit fails, cover lapses. Tell your nominee the policy exists.",
     applicationMode: "Both", applicationLink: "https://financialservices.gov.in/pradhan-mantri-jeevan-jyoti-bima-yojana-pmjjby", officialWebsite: "https://financialservices.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-jeevan-jyoti-bima-yojana")], tags: ["life insurance", "PMJJBY"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Auto-debit", title: "Keep balance ready for annual renewal", detail: "If the ₹436 auto-debit fails, life cover lapses. Confirm your KYC and nominee details are up to date with your bank branch." },
+    ],
+    sources: [state("pradhan-mantri-jeevan-jyoti-bima-yojana")], tags: ["life insurance", "PMJJBY"], lastUpdated: REVIEWED,
   },
   {
     id: 63, slug: "pm-suraksha-bima", name: "PM Suraksha Bima Yojana", bn: "সুরক্ষা বিমা যোজনা",
@@ -584,7 +762,11 @@ export const schemes = [
     documents: ["Bank account", "Aadhaar or other KYC", "Nominee details"],
     steps: ["Enrol at your branch or in net or mobile banking.", "Consent to auto-debit.", "Check that ₹20 is debited around 1 June each year."],
     applicationMode: "Both", applicationLink: "https://financialservices.gov.in/pradhan-mantri-suraksha-bima-yojana-pmsby", officialWebsite: "https://financialservices.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-suraksha-bima-yojana")], tags: ["accident insurance", "PMSBY"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Auto-debit", title: "Check annual ₹20 debit around 1 June", detail: "Accident cover runs from 1 June to 31 May. Keep your account active, KYC-verified and funded before renewal." },
+    ],
+    sources: [state("pradhan-mantri-suraksha-bima-yojana")], tags: ["accident insurance", "PMSBY"], lastUpdated: REVIEWED,
   },
   {
     id: 64, slug: "atal-pension-yojana", name: "Atal Pension Yojana", bn: "অটল পেনশন যোজনা",
@@ -597,7 +779,11 @@ export const schemes = [
     documents: ["Bank or post office account", "Aadhaar and mobile number", "Nominee details"],
     steps: ["Collect the form from the branch where you hold your account.", "Choose a pension amount and nominee.", "Authorise auto-debit and keep the acknowledgement."],
     applicationMode: "Both", applicationLink: "https://www.npscra.proteantech.in/scheme-details.php", officialWebsite: "https://www.npscra.proteantech.in/scheme-details.php",
-    status: "Active", basis: "official", sources: [state("atal-pension-yojana"), { label: "PFRDA: Atal Pension Yojana", url: "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy" }], tags: ["pension", "APY"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Auto-debit", title: "Keep auto-debit funded and nominee updated", detail: "Confirm your Aadhaar and mobile number are linked to your bank/post office account so you receive contribution alerts. Income-tax payers have been barred from joining since 1 October 2022." },
+    ],
+    sources: [state("atal-pension-yojana"), { label: "PFRDA: Atal Pension Yojana", url: "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy" }], tags: ["pension", "APY"], lastUpdated: REVIEWED,
   },
   {
     id: 65, slug: "pm-shram-yogi-mandhan", name: "PM Shram Yogi Maandhan", bn: "শ্রম যোগী মানধন",
@@ -610,7 +796,12 @@ export const schemes = [
     documents: ["Aadhaar card linked to mobile", "Savings or Jan Dhan account details"],
     steps: ["Visit a Common Service Centre or enrol on the Maandhan portal.", "Make the first contribution.", "Set up monthly auto-debit and collect the PM-SYM card."],
     applicationMode: "Both", applicationLink: "https://maandhan.in/", officialWebsite: "https://maandhan.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-shram-yogi-mandhan")], tags: ["pension", "workers", "PM-SYM"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Auto-debit", title: "Maintain monthly balance for auto-debit", detail: "Keep sufficient funds in your Aadhaar-linked savings or Jan Dhan account so monthly contributions and the government match continue without interruption." },
+    ],
+    sources: [state("pradhan-mantri-shram-yogi-mandhan")], tags: ["pension", "workers", "PM-SYM"], lastUpdated: REVIEWED,
   },
   {
     id: 45, slug: "pm-mudra-yojana", name: "PM Mudra Yojana", bn: "মুদ্রা যোজনা",
@@ -650,7 +841,11 @@ export const schemes = [
     documents: ["Identity proof", "Business details", "Bank account information", "Project report"],
     steps: ["Register on the PMFME portal.", "Work with the District Resource Person on the project report.", "The district committee reviews it and sends it to the bank.", "The subsidy is released after the loan is disbursed."],
     applicationMode: "Online", applicationLink: "https://pmfme.mofpi.gov.in/", officialWebsite: "https://pmfme.mofpi.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-formalisation-of-micro-food-processing-enterprises")], tags: ["food business", "ODOP", "SHG"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+    ],
+    sources: [state("pradhan-mantri-formalisation-of-micro-food-processing-enterprises")], tags: ["food business", "ODOP", "SHG"], lastUpdated: REVIEWED,
   },
   {
     id: 46, slug: "pm-svanidhi", name: "PM SVANidhi", bn: "পিএম স্বনিধি",
@@ -663,7 +858,11 @@ export const schemes = [
     documents: ["Vending certificate, ID or letter of recommendation", "Identity proof", "Bank account details"],
     steps: ["Ask your municipality whether you are in the vendor survey.", "Apply on the SVANidhi portal, at a Common Service Centre or through the municipality.", "After verification the lender transfers the loan.", "Repay monthly to qualify for the next one."],
     applicationMode: "Both", applicationLink: "https://pmsvanidhi.mohua.gov.in/", officialWebsite: "https://pmsvanidhi.mohua.gov.in/",
-    status: "Active", basis: "official", sources: [state("pm-svanidhi-pradhan-mantri-street-vendors-atmanirbhar-nidhi")], tags: ["street vendors", "hawkers", "loan"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+    ],
+    sources: [state("pm-svanidhi-pradhan-mantri-street-vendors-atmanirbhar-nidhi")], tags: ["street vendors", "hawkers", "loan"], lastUpdated: REVIEWED,
   },
   {
     id: 68, slug: "udyam-registration", name: "Udyam registration", bn: "উদ্যম রেজিস্ট্রেশন",
@@ -677,7 +876,11 @@ export const schemes = [
     steps: ["Go to the official Udyam portal.", "Verify Aadhaar and enter business details.", "Download the certificate. There is no fee."],
     watchOut: "Lookalike sites charge for this. The official site is udyamregistration.gov.in and it is free.",
     applicationMode: "Online", applicationLink: "https://udyamregistration.gov.in/", officialWebsite: "https://udyamregistration.gov.in/",
-    status: "Active", basis: "official", sources: [state("udyam-registration")], tags: ["MSME", "business registration"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "No fee", title: "Ignore paid lookalike websites", detail: "Udyam registration using Aadhaar is completely free on udyamregistration.gov.in. Do not pay third-party sites offering registration certificates." },
+    ],
+    sources: [state("udyam-registration")], tags: ["MSME", "business registration"], lastUpdated: REVIEWED,
   },
   {
     id: 13, slug: "utkarsh-bangla", name: "Utkarsh Bangla", bn: "উৎকর্ষ বাংলা",
@@ -703,7 +906,12 @@ export const schemes = [
     documents: ["Aadhaar card", "Mobile number", "Bank details", "Ration card or family details"],
     steps: ["Register with Aadhaar at a Common Service Centre.", "The Gram Panchayat or municipality verifies your trade.", "After approval, attend basic training.", "Use the tool grant and apply for the first loan."],
     applicationMode: "Both", applicationLink: "https://pmvishwakarma.gov.in/", officialWebsite: "https://pmvishwakarma.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-vishwakarma-yojana")], tags: ["artisans", "toolkit", "crafts"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "e-KYC", title: "Aadhaar e-KYC for training stipend and toolkit", detail: "Complete Aadhaar verification at a Common Service Centre and keep your seeded account active for the ₹500/day training stipend and ₹15,000 toolkit grant." },
+    ],
+    sources: [state("pradhan-mantri-vishwakarma-yojana")], tags: ["artisans", "toolkit", "crafts"], lastUpdated: REVIEWED,
   },
   {
     id: 69, slug: "ddu-gky", name: "DDU-GKY rural skill training", bn: "দীনদয়াল গ্রামীণ কৌশল্যা যোজনা",
@@ -729,7 +937,11 @@ export const schemes = [
     documents: ["Aadhaar and educational certificates", "Bank details for the stipend"],
     steps: ["For NAPS, register at apprenticeshipindia.gov.in.", "For NATS, register at nats.education.gov.in.", "Apply to employers directly on the portal.", "Read the contract and stipend before you accept."],
     applicationMode: "Online", applicationLink: "https://www.apprenticeshipindia.gov.in/", officialWebsite: "https://nats.education.gov.in/",
-    status: "Active", basis: "official", sources: [{ ...state("national-apprenticeship-promotion-scheme"), label: "State portal: NAPS" }, { ...state("national-apprenticeship-training-scheme"), label: "State portal: NATS" }], tags: ["apprentice", "stipend", "ITI"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+    ],
+    sources: [{ ...state("national-apprenticeship-promotion-scheme"), label: "State portal: NAPS" }, { ...state("national-apprenticeship-training-scheme"), label: "State portal: NATS" }], tags: ["apprentice", "stipend", "ITI"], lastUpdated: REVIEWED,
   },
   {
     id: 44, slug: "job-cards-under-mgnregs", name: "Job card (VB-G RAM G / MGNREGS)", bn: "জব কার্ড",
@@ -742,7 +954,12 @@ export const schemes = [
     documents: ["Household member details", "Photographs", "Bank or post office account"],
     steps: ["Apply to the Gram Panchayat to register the household.", "Collect the job card after verification.", "Ask for work in writing and keep the dated receipt.", "Check that each day worked is entered."],
     applicationMode: "Offline", applicationLink: "https://prd.wb.gov.in/", officialWebsite: "https://www.rural.gov.in/",
-    status: "Active", basis: "official", sources: [state("job-cards-under-vb-g-ram-g-scheme-mgnregs")], tags: ["MGNREGA", "100 days work", "panchayat"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Verification", title: "Update bank and job card e-KYC at Panchayat", detail: "Wages go to Aadhaar-seeded bank or post office accounts. Confirm your household job card details and Aadhaar seeding with your Gram Panchayat before requesting work." },
+    ],
+    sources: [state("job-cards-under-vb-g-ram-g-scheme-mgnregs")], tags: ["MGNREGA", "100 days work", "panchayat"], lastUpdated: REVIEWED,
   },
   {
     id: 42, slug: "anandadhara-wbsrlm", name: "Self-help groups (Anandadhara / DAY-NRLM)", bn: "আনন্দধারা",
@@ -768,7 +985,11 @@ export const schemes = [
     documents: ["Aadhaar and bank details", "Household category proof requested by the panchayat"],
     steps: ["Apply at your Gram Panchayat.", "Wait for approval before building.", "Build the toilet and ask for inspection.", "The grant is credited after officers confirm it works."],
     applicationMode: "Both", applicationLink: "https://sbm.gov.in/", officialWebsite: "https://sbm.gov.in/",
-    status: "Active", basis: "official", sources: [state("swachh-bharat-mission-grameen-individual-household-latrine")], tags: ["toilet", "sanitation", "IHHL"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+    ],
+    sources: [state("swachh-bharat-mission-grameen-individual-household-latrine")], tags: ["toilet", "sanitation", "IHHL"], lastUpdated: REVIEWED,
   },
   {
     id: 35, slug: "pm-surya-ghar-muft-bijli-yojana", name: "PM Surya Ghar rooftop solar", bn: "পিএম সূর্য ঘর",
@@ -782,7 +1003,12 @@ export const schemes = [
     steps: ["Register on the national portal with your consumer number.", "Choose a vendor empanelled by your electricity company.", "Get technical approval, then install.", "After inspection and net metering, the subsidy is credited to your account."],
     watchOut: "Use only vendors listed on the portal. An unlisted installer can cost you the subsidy.",
     applicationMode: "Online", applicationLink: "https://www.pmsuryaghar.gov.in/", officialWebsite: "https://www.pmsuryaghar.gov.in/",
-    status: "Active", basis: "official", sources: [state("pm-surya-ghar-muft-bijli-yojana-scheme")], tags: ["solar", "electricity"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      U.aadhaarSeed,
+      { type: "Vendor check", title: "Use portal-empanelled vendors only", detail: "Subsidy up to ₹78,000 is released by DBT after inspection and net metering. Installing through an unlisted vendor can void the subsidy." },
+    ],
+    sources: [state("pm-surya-ghar-muft-bijli-yojana-scheme")], tags: ["solar", "electricity"], lastUpdated: REVIEWED,
   },
   {
     id: 37, slug: "pradhan-mantri-ujjwala-yojana", name: "PM Ujjwala Yojana", bn: "উজ্জ্বলা যোজনা",
@@ -795,7 +1021,12 @@ export const schemes = [
     documents: ["Aadhaar card", "Deprivation declaration in the prescribed format", "Identity proof", "Bank account details"],
     steps: ["Visit your nearest LPG distributor, or apply on the PMUY site.", "Submit the form and declaration.", "The distributor verifies and releases the connection."],
     applicationMode: "Both", applicationLink: "https://pmuy.gov.in/", officialWebsite: "https://pmuy.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-ujjwala-yojana")], tags: ["LPG", "gas connection"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "e-KYC", title: "Mandatory biometric Aadhaar authentication (e-KYC)", detail: "Complete free e-KYC to keep receiving LPG refill subsidies — via the delivery person, your oil company app (IndianOil ONE, HelloBPCL or HP PAY) with Aadhaar FaceRD, or your LPG distributor showroom.", link: { label: "Open PM Ujjwala portal", url: "https://pmuy.gov.in/" } },
+      U.aadhaarSeed,
+    ],
+    sources: [state("pradhan-mantri-ujjwala-yojana")], tags: ["LPG", "gas connection"], lastUpdated: REVIEWED,
   },
   {
     id: 72, slug: "pm-jan-dhan-yojana", name: "PM Jan Dhan Yojana", bn: "জন ধন যোজনা",
@@ -808,7 +1039,12 @@ export const schemes = [
     documents: ["Aadhaar, voter ID or PAN", "Passport-size photograph", "Without these, a Small Account with limits is possible"],
     steps: ["Visit a bank branch or Bank Mitra.", "Fill in the Jan Dhan form and submit KYC.", "Ask the branch to seed Aadhaar for direct benefit transfer.", "Use the RuPay card so the insurance stays valid."],
     applicationMode: "Offline", applicationLink: "https://pmjdy.gov.in/", officialWebsite: "https://pmjdy.gov.in/",
-    status: "Active", basis: "official", sources: [state("pradhan-mantri-jan-dhan-yojana")], tags: ["bank account", "DBT", "RuPay"], lastUpdated: REVIEWED,
+    status: "Active", basis: "official",
+    currentUpdates: [
+      { type: "Aadhaar seeding", title: "Ask the branch to enable NPCI DBT mapping", detail: "Opening a Jan Dhan account does not automatically map it for government payouts. Submit an Aadhaar seeding consent form at your branch and check status on myAadhaar or NPCI BASE.", link: { label: "Check bank seeding status on myAadhaar", url: "https://myaadhaar.uidai.gov.in/" } },
+      { type: "Active use", title: "Use the RuPay card periodically", detail: "Keep the account active and use the RuPay debit card periodically so the linked accident insurance stays valid." },
+    ],
+    sources: [state("pradhan-mantri-jan-dhan-yojana")], tags: ["bank account", "DBT", "RuPay"], lastUpdated: REVIEWED,
   },
 ];
 
@@ -834,9 +1070,63 @@ export const statusList = [
   { name: "Artisan and weaver financial benefit schemes 2024", state: "Not confirmed", note: "Not on the current list. PM Vishwakarma is a current option for artisans.", from: ["west-bengal-artisans-financial-benefit-scheme-2024", "west-bengal-handloom-khadi-weavers-financial-benefit-scheme-2024"] },
 ];
 
+/** Common live requirements that apply across multiple schemes. Shown on /updates. */
+export const keyRequirements = [
+  {
+    title: "Aadhaar seeding and NPCI DBT mapping",
+    detail: "Simply linking Aadhaar for bank KYC is not enough. Ask your branch to map an active single-holder savings account on the NPCI mapper so direct transfers do not bounce.",
+    appliesTo: "Annapurna Yojana, BHARSHA, Krishak Samman Nidhi, PM-KISAN, pensions, Kanyaratna, scholarships, MGNREGS, PMUY and more",
+    link: { label: "Check status on myAadhaar", url: "https://myaadhaar.uidai.gov.in/" },
+    secondaryLink: { label: "NPCI BASE portal", url: "https://www.npci.org.in/" },
+  },
+  {
+    title: "PM-KISAN e-KYC",
+    detail: "Mandatory for all registered farmers. Complete it free via OTP on pmkisan.gov.in, face authentication on the PM-KISAN app, or biometrics at a CSC.",
+    appliesTo: "PM-KISAN Samman Nidhi (and the ₹3,000 state top-up)",
+    link: { label: "Open PM-KISAN portal", url: "https://pmkisan.gov.in/" },
+  },
+  {
+    title: "Ration card e-KYC and Aadhaar linking",
+    detail: "Every member on the card must authenticate — online via Aadhaar OTP on food.wb.gov.in or free by fingerprint at the ration shop e-PoS machine.",
+    appliesTo: "RKSY-1, RKSY-2 and PM Garib Kalyan Anna Yojana",
+    link: { label: "Open Food & Supplies portal", url: "https://food.wb.gov.in/" },
+  },
+  {
+    title: "Ayushman Bharat and Vay Vandana (70+) e-KYC",
+    detail: "Beneficiaries and all senior citizens aged 70+ complete free Aadhaar e-KYC online or at a CSC or hospital help desk to generate the card.",
+    appliesTo: "Ayushman Bharat (PM-JAY) and families moving from Swasthya Sathi",
+    link: { label: "Open NHA Beneficiary Portal", url: "https://beneficiary.nha.gov.in/" },
+  },
+  {
+    title: "AgriStack Farmer ID (West Bengal Farmer Registry)",
+    detail: "A unique digital ID linked to Aadhaar and Banglarbhumi land records to streamline verification across farmer benefit schemes.",
+    appliesTo: "PM-KISAN, Mukhyamantri Krishak Samman Nidhi and Kisan Credit Card",
+    link: { label: "Open AgriStack portal", url: "https://agristack.gov.in/" },
+  },
+  {
+    title: "NSP One-Time Registration (OTR) and Face Auth",
+    detail: "A 14-digit Aadhaar-based student ID generated with the NSP OTR and Aadhaar FaceRD apps before applying on OASIS / NSP-linked scholarships.",
+    appliesTo: "Pre-matric and Post-matric scholarships (SC, ST, OBC)",
+    link: { label: "Open National Scholarship Portal", url: "https://scholarships.gov.in/" },
+  },
+  {
+    title: "PM Ujjwala biometric Aadhaar authentication",
+    detail: "Complete free e-KYC via the delivery person, oil company app with Aadhaar FaceRD, or your LPG distributor showroom to keep receiving refill subsidies.",
+    appliesTo: "PM Ujjwala Yojana",
+    link: { label: "Open PMUY portal", url: "https://pmuy.gov.in/" },
+  },
+  {
+    title: "SIR 2026 final electoral roll check",
+    detail: "Check that your name appears in the final electoral roll after SIR 2026 (with EPIC, Part and Serial numbers), or keep proof of any pending SIR Appellate Tribunal or CAA case.",
+    appliesTo: "BHARSHA youth allowance",
+    link: { label: "Read the BHARSHA page", url: "/scheme/bharsha", internal: true },
+  },
+];
+
 /** Dated changes, newest first. Only add items with a source. */
 export const updates = [
   { date: "2027-01-01", title: "BHARSHA youth allowance takes effect", to: "/scheme/bharsha", basis: "Notified" },
+  { date: "2026-12-31", title: "Aadhaar seeding is currently ongoing for DBT schemes", to: "/guides/aadhaar-seeding-ekyc-dbt-checks", basis: "Ongoing" },
   { date: "2026-12-25", title: "State farmer payments launched at Katwa, reported for 33 lakh farmers", to: "/scheme/mukhyamantri-krishak-samman-nidhi", basis: "Reported" },
   { date: "2026-12-08", title: "New name announced for the state farmer scheme in the Assembly", to: "/scheme/mukhyamantri-krishak-samman-nidhi", basis: "Reported" },
   { date: "2026-11-25", title: "BHARSHA notified: ₹1,500 or ₹2,000 a month for unemployed youth", to: "/scheme/bharsha", basis: "Notified" },

@@ -13,7 +13,7 @@
 }
 
 @layer base {
-html { scroll-padding-top: 88px; }
+html { scroll-padding-top: 124px; }
 
 body {
   margin: 0;
@@ -58,5 +58,13 @@ h1, h2, h3 { line-height: 1.18; font-weight: 700; text-wrap: balance; }
 .ad-side .adsbygoogle { display: block; min-height: 600px; }
 .ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@keyframes ticker-slide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .ticker-slide { animation: ticker-slide 320ms ease-out; }
+}
 }

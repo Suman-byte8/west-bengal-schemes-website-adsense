@@ -7,14 +7,18 @@ import { audiences, categories, schemes, statusList } from "../data/schemes";
 import { Link } from "react-router-dom";
 
 const MODES = [["Online", "Online"], ["Offline", "On paper or in person"]];
-const text = (s) => [s.name, s.formerly, s.bn, s.shortDescription, s.category, s.department, s.who, ...s.tags].join(" ").toLowerCase();
+const normalize = (str) => str.toLowerCase().replace(/\baadhar\b/g, "aadhaar").replace(/\bekyc\b/g, "e-kyc");
+const text = (s) => normalize([
+  s.name, s.formerly, s.bn, s.shortDescription, s.category, s.department, s.who, ...s.tags,
+  ...(s.currentUpdates || []).flatMap((u) => [u.type, u.title, u.detail]),
+].filter(Boolean).join(" "));
 
 /** /schemes is the indexable A to Z list. /search is the same list with filters, kept out of search engines. */
 export default function Schemes({ search = false }) {
   const [params, setParams] = useSearchParams();
   const get = (k) => (search ? params.get(k) || "" : "");
   const q = get("q"), who = get("for"), cat = get("category"), mode = get("mode");
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = normalize(q).split(/\s+/).filter(Boolean);
 
   const results = schemes
     .filter((s) => words.every((w) => text(s).includes(w)))
