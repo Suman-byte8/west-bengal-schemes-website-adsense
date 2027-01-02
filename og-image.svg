@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#ffffff"/>
+  <rect x="72" y="72" width="1056" height="486" rx="24" fill="url(#grad)"/>
+  <path d="M116 410c110-90 206-157 280-196 22-12 49-14 73-8 44 12 90 42 138 72 64 41 134 83 232 116 57 19 114 26 173 20-34 57-98 98-176 115H188c-47 0-88-16-124-39l52-80Z" fill="#fff" opacity="0.95"/>
+  <text x="140" y="260" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700">Scheme Bangla</text>
+  <text x="140" y="320" fill="#111827" font-family="Inter, Arial, sans-serif" font-size="28">West Bengal Government Schemes Portal</text>
+  <text x="140" y="372" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="24">Search, compare, and verify welfare schemes with clarity</text>
+  <defs>
+    <linearGradient id="grad" x1="72" y1="72" x2="1128" y2="558" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+</svg>

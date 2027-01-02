@@ -1,0 +1,42 @@
+Options -Indexes -MultiViews
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteBase /
+
+# Old scheme addresses. The build replaces the next line with one rule per renamed scheme.
+RewriteRule ^scheme/krishak-bandhu-scheme/?$ /scheme/mukhyamantri-krishak-samman-nidhi [R=301,L]
+RewriteRule ^scheme/banglar-yuba-sathi/?$ /scheme/bharsha [R=301,L]
+RewriteRule ^scheme/manabik-scheme/?$ /scheme/disability-pension-west-bengal [R=301,L]
+RewriteRule ^scheme/state-welfare-scheme-for-purohits/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/amader-para-amader-samadhan/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/yuvasree-prakalpa/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/west-bengal-bhabishyat-credit-card/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/banglashree-for-msmes/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/sabooj-sathi/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/bangla-shasya-bima/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/sishu-saathi/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/gatidhara-scheme/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/karma-sathi-prakalpa/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/west-bengal-freeship-scheme/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/lokprasar-prakalpo-scheme/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/akanksha-housing-scheme/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/pratyasha-scheme-west-bengal/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/west-bengal-artisans-financial-benefit-scheme-2024/?$ /scheme-status [R=301,L]
+RewriteRule ^scheme/west-bengal-handloom-khadi-weavers-financial-benefit-scheme-2024/?$ /scheme-status [R=301,L]
+
+# Serve the prerendered file for a clean address, with or without a final slash
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# Hashed files never change. HTML must stay fresh.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
